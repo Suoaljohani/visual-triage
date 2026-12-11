@@ -1,0 +1,18 @@
+.gradle/
+build/
+/app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+/captures/
+# Licensed owner-provided font binaries: never commit (see ASSET-REGISTER.md)
+app/src/main/assets/licensed-fonts/
+*.ttf
+*.otf
+# Signing material must never be committed
+*.jks
+*.keystore
+keystore.properties
+# Build outputs copied for delivery are published as release assets / checksums only
+dist/*.apk

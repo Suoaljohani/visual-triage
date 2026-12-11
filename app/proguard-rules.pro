@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-keepclassmembers class lab.vtriage.** { *** Companion; }
+-keepclasseswithmembers class lab.vtriage.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class lab.vtriage.**$$serializer { *; }

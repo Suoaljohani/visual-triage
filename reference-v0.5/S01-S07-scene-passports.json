@@ -1,0 +1,723 @@
+[
+  {
+    "id": "S01",
+    "composition": "Optical Assembly",
+    "layout": "Static logo; instrument frame assembles once, no forced splash delay. Start button accessible immediately.",
+    "motion": "Core 0.86→1; ring stroke reveal 0–240ms; brand fixed; optional skip at 0ms.",
+    "clinicalContract": "Not a clinical screen.",
+    "elements": [
+      {
+        "id": "S01.brand",
+        "anchor": "header.logical_start",
+        "scale": [
+          1,
+          1
+        ],
+        "pulseCount": 0,
+        "glow": 0,
+        "durationMs": 0,
+        "material": "official unmodified logo",
+        "priority": "static"
+      },
+      {
+        "id": "S01.instrument",
+        "anchor": "instrument.center",
+        "sizeDp": "min(38% orbital width, 148dp)",
+        "radiusDp": 28,
+        "motion": "scene-specific; use scene motion and route passport where applicable",
+        "glowOpacity": [
+          0.06,
+          0.14,
+          0.06
+        ],
+        "lighting": "upper logical start",
+        "pulseCount": 0,
+        "depthDp": 4,
+        "durationMs": 360,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "S01.title",
+        "anchor": "work.logical_start",
+        "fontSp": {
+          "compact": 24,
+          "tablet": 32
+        },
+        "scale": [
+          1,
+          1
+        ],
+        "translationDp": [
+          6,
+          0
+        ],
+        "durationMs": 180,
+        "glow": 0,
+        "pulseCount": 0,
+        "criticalDelayMs": 0
+      },
+      {
+        "id": "S01.action",
+        "anchor": "work.action_axis",
+        "touchMinDp": 48,
+        "radiusDp": 8,
+        "scale": [
+          1,
+          0.97,
+          1
+        ],
+        "durationMs": {
+          "down": 70,
+          "up": 120
+        },
+        "glowOpacity": [
+          0,
+          0.12,
+          0
+        ],
+        "depthDp": [
+          2,
+          1,
+          2
+        ],
+        "pulseCount": 0
+      },
+      {
+        "id": "S01.rail",
+        "anchor": "footer.timeline",
+        "strokeDp": 1,
+        "scale": [
+          1,
+          1
+        ],
+        "durationMs": 220,
+        "pulseCount": 0,
+        "glowOpacity": 0.08,
+        "behavior": "demo navigation only; production progress is semantic and not freely jumpable"
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "composition": "Central Instrument",
+    "layout": "Anchor instrument at 22% screen width; active action on right; auxiliary functions as text navigation along edge, never a card matrix.",
+    "motion": "Press 1→.97 at 70ms; release 120ms; shared core 360ms; connector extends 8dp.",
+    "clinicalContract": "Start assessment explicitly.",
+    "elements": [
+      {
+        "id": "S02.brand",
+        "anchor": "header.logical_start",
+        "scale": [
+          1,
+          1
+        ],
+        "pulseCount": 0,
+        "glow": 0,
+        "durationMs": 0,
+        "material": "official unmodified logo",
+        "priority": "static"
+      },
+      {
+        "id": "S02.instrument",
+        "anchor": "instrument.center",
+        "sizeDp": "min(38% orbital width, 148dp)",
+        "radiusDp": 28,
+        "motion": "scene-specific; use scene motion and route passport where applicable",
+        "glowOpacity": [
+          0.06,
+          0.14,
+          0.06
+        ],
+        "lighting": "upper logical start",
+        "pulseCount": 0,
+        "depthDp": 4,
+        "durationMs": 360,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "S02.title",
+        "anchor": "work.logical_start",
+        "fontSp": {
+          "compact": 24,
+          "tablet": 32
+        },
+        "scale": [
+          1,
+          1
+        ],
+        "translationDp": [
+          6,
+          0
+        ],
+        "durationMs": 180,
+        "glow": 0,
+        "pulseCount": 0,
+        "criticalDelayMs": 0
+      },
+      {
+        "id": "S02.action",
+        "anchor": "work.action_axis",
+        "touchMinDp": 48,
+        "radiusDp": 8,
+        "scale": [
+          1,
+          0.97,
+          1
+        ],
+        "durationMs": {
+          "down": 70,
+          "up": 120
+        },
+        "glowOpacity": [
+          0,
+          0.12,
+          0
+        ],
+        "depthDp": [
+          2,
+          1,
+          2
+        ],
+        "pulseCount": 0
+      },
+      {
+        "id": "S02.rail",
+        "anchor": "footer.timeline",
+        "strokeDp": 1,
+        "scale": [
+          1,
+          1
+        ],
+        "durationMs": 220,
+        "pulseCount": 0,
+        "glowOpacity": 0.08,
+        "behavior": "demo navigation only; production progress is semantic and not freely jumpable"
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "composition": "Spatial Selector",
+    "layout": "Two aligned age options plus unknown; same anchor becomes age symbol; selection axis connects to next stage.",
+    "motion": "Core .9→1 within 220ms; selected edge 140ms; options stay readable and enabled.",
+    "clinicalContract": "Age boundaries come only from approved version; unknown remains unknown.",
+    "elements": [
+      {
+        "id": "S03.brand",
+        "anchor": "header.logical_start",
+        "scale": [
+          1,
+          1
+        ],
+        "pulseCount": 0,
+        "glow": 0,
+        "durationMs": 0,
+        "material": "official unmodified logo",
+        "priority": "static"
+      },
+      {
+        "id": "S03.instrument",
+        "anchor": "instrument.center",
+        "sizeDp": "min(38% orbital width, 148dp)",
+        "radiusDp": 28,
+        "motion": "scene-specific; use scene motion and route passport where applicable",
+        "glowOpacity": [
+          0.06,
+          0.14,
+          0.06
+        ],
+        "lighting": "upper logical start",
+        "pulseCount": 0,
+        "depthDp": 4,
+        "durationMs": 360,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "S03.title",
+        "anchor": "work.logical_start",
+        "fontSp": {
+          "compact": 24,
+          "tablet": 32
+        },
+        "scale": [
+          1,
+          1
+        ],
+        "translationDp": [
+          6,
+          0
+        ],
+        "durationMs": 180,
+        "glow": 0,
+        "pulseCount": 0,
+        "criticalDelayMs": 0
+      },
+      {
+        "id": "S03.action",
+        "anchor": "work.action_axis",
+        "touchMinDp": 48,
+        "radiusDp": 8,
+        "scale": [
+          1,
+          0.97,
+          1
+        ],
+        "durationMs": {
+          "down": 70,
+          "up": 120
+        },
+        "glowOpacity": [
+          0,
+          0.12,
+          0
+        ],
+        "depthDp": [
+          2,
+          1,
+          2
+        ],
+        "pulseCount": 0
+      },
+      {
+        "id": "S03.rail",
+        "anchor": "footer.timeline",
+        "strokeDp": 1,
+        "scale": [
+          1,
+          1
+        ],
+        "durationMs": 220,
+        "pulseCount": 0,
+        "glowOpacity": 0.08,
+        "behavior": "demo navigation only; production progress is semantic and not freely jumpable"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "composition": "Connected Nodes",
+    "layout": "Branch node geometry encodes actual approved question dependencies; work region shows active prompt and yes/no/unknown; no fake branches.",
+    "motion": "Nodes expand outward 6dp/220ms; path stroke 0→1 over 240ms; non-selected nodes stable.",
+    "clinicalContract": "Question text, applicability, aggregation and weights from approved policy.",
+    "elements": [
+      {
+        "id": "S04.brand",
+        "anchor": "header.logical_start",
+        "scale": [
+          1,
+          1
+        ],
+        "pulseCount": 0,
+        "glow": 0,
+        "durationMs": 0,
+        "material": "official unmodified logo",
+        "priority": "static"
+      },
+      {
+        "id": "S04.instrument",
+        "anchor": "instrument.center",
+        "sizeDp": "min(38% orbital width, 148dp)",
+        "radiusDp": 28,
+        "motion": "scene-specific; use scene motion and route passport where applicable",
+        "glowOpacity": [
+          0.06,
+          0.14,
+          0.06
+        ],
+        "lighting": "upper logical start",
+        "pulseCount": 0,
+        "depthDp": 4,
+        "durationMs": 360,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "S04.title",
+        "anchor": "work.logical_start",
+        "fontSp": {
+          "compact": 24,
+          "tablet": 32
+        },
+        "scale": [
+          1,
+          1
+        ],
+        "translationDp": [
+          6,
+          0
+        ],
+        "durationMs": 180,
+        "glow": 0,
+        "pulseCount": 0,
+        "criticalDelayMs": 0
+      },
+      {
+        "id": "S04.action",
+        "anchor": "work.action_axis",
+        "touchMinDp": 48,
+        "radiusDp": 8,
+        "scale": [
+          1,
+          0.97,
+          1
+        ],
+        "durationMs": {
+          "down": 70,
+          "up": 120
+        },
+        "glowOpacity": [
+          0,
+          0.12,
+          0
+        ],
+        "depthDp": [
+          2,
+          1,
+          2
+        ],
+        "pulseCount": 0
+      },
+      {
+        "id": "S04.rail",
+        "anchor": "footer.timeline",
+        "strokeDp": 1,
+        "scale": [
+          1,
+          1
+        ],
+        "durationMs": 220,
+        "pulseCount": 0,
+        "glowOpacity": 0.08,
+        "behavior": "demo navigation only; production progress is semantic and not freely jumpable"
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "composition": "Focused Instrument",
+    "layout": "Question as dominant typographic hierarchy, stable answer positions, left symbol contextual; no unnecessary dashboard.",
+    "motion": "Icon scale .92→1 over 220ms; text translate 6dp→0 over 180ms; answer pressed .98/70ms.",
+    "clinicalContract": "Critical escalation and unknown semantics independent of score; no hidden question content.",
+    "elements": [
+      {
+        "id": "S05.brand",
+        "anchor": "header.logical_start",
+        "scale": [
+          1,
+          1
+        ],
+        "pulseCount": 0,
+        "glow": 0,
+        "durationMs": 0,
+        "material": "official unmodified logo",
+        "priority": "static"
+      },
+      {
+        "id": "S05.instrument",
+        "anchor": "instrument.center",
+        "sizeDp": "min(38% orbital width, 148dp)",
+        "radiusDp": 28,
+        "motion": "scene-specific; use scene motion and route passport where applicable",
+        "glowOpacity": [
+          0.06,
+          0.14,
+          0.06
+        ],
+        "lighting": "upper logical start",
+        "pulseCount": 0,
+        "depthDp": 4,
+        "durationMs": 360,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "S05.title",
+        "anchor": "work.logical_start",
+        "fontSp": {
+          "compact": 24,
+          "tablet": 32
+        },
+        "scale": [
+          1,
+          1
+        ],
+        "translationDp": [
+          6,
+          0
+        ],
+        "durationMs": 180,
+        "glow": 0,
+        "pulseCount": 0,
+        "criticalDelayMs": 0
+      },
+      {
+        "id": "S05.action",
+        "anchor": "work.action_axis",
+        "touchMinDp": 48,
+        "radiusDp": 8,
+        "scale": [
+          1,
+          0.97,
+          1
+        ],
+        "durationMs": {
+          "down": 70,
+          "up": 120
+        },
+        "glowOpacity": [
+          0,
+          0.12,
+          0
+        ],
+        "depthDp": [
+          2,
+          1,
+          2
+        ],
+        "pulseCount": 0
+      },
+      {
+        "id": "S05.rail",
+        "anchor": "footer.timeline",
+        "strokeDp": 1,
+        "scale": [
+          1,
+          1
+        ],
+        "durationMs": 220,
+        "pulseCount": 0,
+        "glowOpacity": 0.08,
+        "behavior": "demo navigation only; production progress is semantic and not freely jumpable"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "composition": "Precision Gauge",
+    "layout": "Score readout and completeness distinct; use ring only for real known score; missing policy or data gives incomplete state, never a number.",
+    "motion": "Numeral visible immediately; ring traces final value over 220ms only after calculation; no delayed count-up or invented loading.",
+    "clinicalContract": "Display verified rules and provenance only.",
+    "elements": [
+      {
+        "id": "S06.brand",
+        "anchor": "header.logical_start",
+        "scale": [
+          1,
+          1
+        ],
+        "pulseCount": 0,
+        "glow": 0,
+        "durationMs": 0,
+        "material": "official unmodified logo",
+        "priority": "static"
+      },
+      {
+        "id": "S06.instrument",
+        "anchor": "instrument.center",
+        "sizeDp": "min(38% orbital width, 148dp)",
+        "radiusDp": 28,
+        "motion": "scene-specific; use scene motion and route passport where applicable",
+        "glowOpacity": [
+          0.06,
+          0.14,
+          0.06
+        ],
+        "lighting": "upper logical start",
+        "pulseCount": 0,
+        "depthDp": 4,
+        "durationMs": 360,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "S06.title",
+        "anchor": "work.logical_start",
+        "fontSp": {
+          "compact": 24,
+          "tablet": 32
+        },
+        "scale": [
+          1,
+          1
+        ],
+        "translationDp": [
+          6,
+          0
+        ],
+        "durationMs": 180,
+        "glow": 0,
+        "pulseCount": 0,
+        "criticalDelayMs": 0
+      },
+      {
+        "id": "S06.action",
+        "anchor": "work.action_axis",
+        "touchMinDp": 48,
+        "radiusDp": 8,
+        "scale": [
+          1,
+          0.97,
+          1
+        ],
+        "durationMs": {
+          "down": 70,
+          "up": 120
+        },
+        "glowOpacity": [
+          0,
+          0.12,
+          0
+        ],
+        "depthDp": [
+          2,
+          1,
+          2
+        ],
+        "pulseCount": 0
+      },
+      {
+        "id": "S06.rail",
+        "anchor": "footer.timeline",
+        "strokeDp": 1,
+        "scale": [
+          1,
+          1
+        ],
+        "durationMs": 220,
+        "pulseCount": 0,
+        "glowOpacity": 0.08,
+        "behavior": "demo navigation only; production progress is semantic and not freely jumpable"
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "composition": "Pathway Formation",
+    "layout": "Shared instrument becomes route symbol. Right region prioritizes actual route, reasons, precautions and actions; no route selection by practitioner.",
+    "motion": "Per route-passports.json; meaningful content t=0; Critical static immediately, optional 300ms edge cue; reduced motion immediate.",
+    "clinicalContract": "Six destinations are draft operational labels; urgency and infection precautions are separate dimensions.",
+    "elements": [
+      {
+        "id": "S07.brand",
+        "anchor": "header.logical_start",
+        "scale": [
+          1,
+          1
+        ],
+        "pulseCount": 0,
+        "glow": 0,
+        "durationMs": 0,
+        "material": "official unmodified logo",
+        "priority": "static"
+      },
+      {
+        "id": "S07.instrument",
+        "anchor": "instrument.center",
+        "sizeDp": "min(38% orbital width, 148dp)",
+        "radiusDp": 28,
+        "motion": "scene-specific; use scene motion and route passport where applicable",
+        "glowOpacity": [
+          0.06,
+          0.14,
+          0.06
+        ],
+        "lighting": "upper logical start",
+        "pulseCount": 0,
+        "depthDp": 4,
+        "durationMs": 360,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "id": "S07.title",
+        "anchor": "work.logical_start",
+        "fontSp": {
+          "compact": 24,
+          "tablet": 32
+        },
+        "scale": [
+          1,
+          1
+        ],
+        "translationDp": [
+          6,
+          0
+        ],
+        "durationMs": 180,
+        "glow": 0,
+        "pulseCount": 0,
+        "criticalDelayMs": 0
+      },
+      {
+        "id": "S07.action",
+        "anchor": "work.action_axis",
+        "touchMinDp": 48,
+        "radiusDp": 8,
+        "scale": [
+          1,
+          0.97,
+          1
+        ],
+        "durationMs": {
+          "down": 70,
+          "up": 120
+        },
+        "glowOpacity": [
+          0,
+          0.12,
+          0
+        ],
+        "depthDp": [
+          2,
+          1,
+          2
+        ],
+        "pulseCount": 0
+      },
+      {
+        "id": "S07.rail",
+        "anchor": "footer.timeline",
+        "strokeDp": 1,
+        "scale": [
+          1,
+          1
+        ],
+        "durationMs": 220,
+        "pulseCount": 0,
+        "glowOpacity": 0.08,
+        "behavior": "demo navigation only; production progress is semantic and not freely jumpable"
+      }
+    ]
+  }
+]

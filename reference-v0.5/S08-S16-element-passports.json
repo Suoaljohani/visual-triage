@@ -1,0 +1,1427 @@
+[
+  {
+    "id": "S08",
+    "name": "PPE Anatomy",
+    "composition": "Human silhouette with anchored PPE highlights, text controls on opposite side.",
+    "anchor": "selected PPE anatomical region",
+    "clinicalGate": "local illustrative selection only; approved policy supplies recommendations",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S08.silhouette",
+        "parentAnchor": "anatomical center",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "static",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S08.ppe_selector",
+        "parentAnchor": "control rail",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 140,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.08,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "selection fill",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S08.ppe_region",
+        "parentAnchor": "actual anatomical location",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 220,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.18,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "local highlight",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S08.leader_line",
+        "parentAnchor": "region-to-label",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 380,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.08,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "stroke trace",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S08.ppe_label",
+        "parentAnchor": "selected region",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate text",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "name": "Patient Communication",
+    "composition": "Large bilingual message plane with independent staff controls.",
+    "anchor": "message baseline",
+    "clinicalGate": "only approved translated instructions in production",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S09.language_choice",
+        "parentAnchor": "staff rail",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 140,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.05,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "selection",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S09.message_plane",
+        "parentAnchor": "reading baseline",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 240,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "text replacement, no clinical delay",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S09.message_heading",
+        "parentAnchor": "message plane",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "static readable",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S09.accent_rule",
+        "parentAnchor": "message plane edge",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 180,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.12,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "short edge reveal",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "name": "Spatial Room Map",
+    "composition": "Schematic floor-like diagram; doorway notches and corridor connect room regions.",
+    "anchor": "selected room footprint",
+    "clinicalGate": "schematic only, replace with approved actual plan; availability is not clinical classification",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S10.floor_grid",
+        "parentAnchor": "room map",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "static",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S10.room_outline",
+        "parentAnchor": "physical room bounds",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 280,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.12,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "state edge transition",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S10.room_status",
+        "parentAnchor": "room outline",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate state",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S10.corridor",
+        "parentAnchor": "actual mapped relationship",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "static",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S10.availability_counter",
+        "parentAnchor": "room dataset",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 180,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "numeric update without delayed value",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "name": "Room Focus",
+    "composition": "Single room footprint and stable operational controls, anchored to selected room.",
+    "anchor": "room outline",
+    "clinicalGate": "local status change audited; no clinical override",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S11.room_focus",
+        "parentAnchor": "selected footprint",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 320,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.1,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "shared bounds target",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S11.door_arc",
+        "parentAnchor": "door hinge",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "static",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S11.status_selector",
+        "parentAnchor": "local state",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 140,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.12,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "selection",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S11.status_label",
+        "parentAnchor": "current state",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "name": "Session Timeline",
+    "composition": "Chronological rail with read-only session selection and count.",
+    "anchor": "timestamp anchor",
+    "clinicalGate": "anonymous local IDs; distinguish production and training",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S12.timeline_axis",
+        "parentAnchor": "time ordering",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "static",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S12.session_row",
+        "parentAnchor": "timestamp",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 140,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.05,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "selection",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S12.route_label",
+        "parentAnchor": "record",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S12.record_count",
+        "parentAnchor": "filtered records",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "name": "Clinical Reconstruction",
+    "composition": "Read-only decision record, stage trace and immutable result metadata.",
+    "anchor": "selected session ID",
+    "clinicalGate": "do not invent missing answers, audit fields or policy version",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S13.session_anchor",
+        "parentAnchor": "selected row",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 280,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.08,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "shared anchor target",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S13.metadata",
+        "parentAnchor": "record",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S13.decision_trace",
+        "parentAnchor": "actual stored decision events",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 320,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.08,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "bounded trace",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S13.return_control",
+        "parentAnchor": "navigation rail",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 70,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "press",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "name": "Data Sculpture",
+    "composition": "Large actual aggregates and aligned proportional distributions.",
+    "anchor": "common data baseline",
+    "clinicalGate": "all values derived from local filtered sessions; no fake metrics",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S14.period_selector",
+        "parentAnchor": "filter source",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 140,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.06,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "selection",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S14.total",
+        "parentAnchor": "filtered record count",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S14.duration",
+        "parentAnchor": "filtered durations",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S14.route_bar",
+        "parentAnchor": "shared zero baseline",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 550,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "scaleX only with numeric labels immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S14.route_count",
+        "parentAnchor": "route bar",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "name": "Document Assembly",
+    "composition": "Report sheet with local format and period controls.",
+    "anchor": "report page bounds",
+    "clinicalGate": "preview totals and export agree; production PDF/XLSX native; specimen CSV/print only",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S15.paper",
+        "parentAnchor": "page frame",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 320,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "8dp translate and settle",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S15.format_control",
+        "parentAnchor": "export action",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 70,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "press",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S15.report_rows",
+        "parentAnchor": "data source",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S15.export_feedback",
+        "parentAnchor": "actual file result",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 180,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "only real result",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "name": "Protocol Activation",
+    "composition": "Locked optical instrument and four-step approval sequence.",
+    "anchor": "approved version state",
+    "clinicalGate": "never activate without signed local approval and test; current preview locked",
+    "orientation": "landscape_only",
+    "specStatus": "design target; HTML implements a subset; native per-instance geometry and tests pending",
+    "elements": [
+      {
+        "id": "S16.approval_rail",
+        "parentAnchor": "actual version workflow",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 220,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.08,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "state change only",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S16.lock_symbol",
+        "parentAnchor": "activation gate",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0.35,
+          "depthDp": 2
+        },
+        "motion": {
+          "durationMs": 280,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 0.98,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0.08,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "one settle",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S16.activation_control",
+        "parentAnchor": "approval validity",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": 48,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "disabled until valid",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      },
+      {
+        "id": "S16.policy_status",
+        "parentAnchor": "version state",
+        "geometry": {
+          "gridDp": 4,
+          "minTouchDp": null,
+          "measurement": "resolve in Compose at compact, phone and tablet; do not shrink touch target"
+        },
+        "material": {
+          "surface": "optical graphite or readable solid text surface",
+          "lightSource": "upper logical start",
+          "edgeOpacity": 0,
+          "depthDp": 0
+        },
+        "motion": {
+          "durationMs": 0,
+          "curve": [
+            0.2,
+            0,
+            0,
+            1
+          ],
+          "scaleFrom": 1,
+          "scaleTo": 1,
+          "glowPeakOpacity": 0,
+          "pulseCount": 0,
+          "rotationDeg": 0,
+          "cameraZoom": 1,
+          "behavior": "immediate",
+          "interruptible": true,
+          "reducedMotion": "instant end state"
+        },
+        "textDelayMs": 0
+      }
+    ]
+  }
+]

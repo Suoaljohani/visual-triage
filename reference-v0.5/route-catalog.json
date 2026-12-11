@@ -1,0 +1,56 @@
+[
+  {
+    "id": "general",
+    "labelEn": "General",
+    "labelAr": "المسار العام",
+    "icon": "general.svg",
+    "semanticColor": "#66C9AD",
+    "note": "Baseline non-respiratory/non-escalated routing output. Operational meaning remains locally approved.",
+    "activation": "design_only_pending_local_approval"
+  },
+  {
+    "id": "respiratory",
+    "labelEn": "Respiratory",
+    "labelAr": "المسار التنفسي",
+    "icon": "lung.svg",
+    "semanticColor": "#E4BC72",
+    "note": "Respiratory route icon updated from abstract airflow to explicit lung symbol per latest direction.",
+    "activation": "design_only_pending_local_approval"
+  },
+  {
+    "id": "isolation",
+    "labelEn": "Isolation",
+    "labelAr": "مسار العزل",
+    "icon": "isolation.svg",
+    "semanticColor": "#E5A17D",
+    "note": "For isolation-related visual communication. Final clinical activation requires local policy approval.",
+    "activation": "design_only_pending_local_approval"
+  },
+  {
+    "id": "fast_track",
+    "labelEn": "Fast Track",
+    "labelAr": "المسار السريع",
+    "icon": "fast-track.svg",
+    "semanticColor": "#75AEEB",
+    "note": "Added as an operational route concept for lower-complexity cases needing streamlined flow.",
+    "activation": "design_only_pending_local_approval"
+  },
+  {
+    "id": "critical",
+    "labelEn": "Critical",
+    "labelAr": "المسار الحرج",
+    "icon": "critical.svg",
+    "semanticColor": "#F2787D",
+    "note": "Added as an immediate-priority route concept. Not a substitute for approved emergency triage policy.",
+    "activation": "design_only_pending_local_approval"
+  },
+  {
+    "id": "minor_trauma",
+    "labelEn": "Minor Trauma",
+    "labelAr": "مسار الإصابات البسيطة",
+    "icon": "minor-trauma.svg",
+    "semanticColor": "#B49BE8",
+    "note": "Added as an operational route concept if the hospital workflow supports a minor trauma stream.",
+    "activation": "design_only_pending_local_approval"
+  }
+]

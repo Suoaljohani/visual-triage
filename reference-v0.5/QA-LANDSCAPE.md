@@ -1,0 +1,3 @@
+# V0.4 QA
+PASS: Chromium loaded standalone HTML content via Playwright set_content (file:// navigation blocked by container browser policy). Seven-scene walkthrough, six route switches, reduced motion toggle, no JS errors. No horizontal overflow at 844×390, 640×360 and 1280×800 for S02–S07. Portrait guard visible and clinical console hidden at 390×844. Screenshot visual review 960×540. Browser prototype uses demonstration questions, no scoring or clinical recommendation.
+NOT_RUN: Android native orientation behavior, real hardware frame timing, clinical policy validation, actual offline installation, full font scaling/accessibility, all remaining screen compositions.

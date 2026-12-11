@@ -1,0 +1,46 @@
+{
+  "orientation": "landscape_only",
+  "referenceDp": {
+    "compact": [
+      640,
+      360
+    ],
+    "phone": [
+      844,
+      390
+    ],
+    "tablet": [
+      1280,
+      800
+    ]
+  },
+  "structure": {
+    "headerHeightDp": 56,
+    "compactHeaderDp": 48,
+    "footerHeightDp": 48,
+    "instrumentWidthFraction": 0.43,
+    "workWidthFraction": 0.57,
+    "criticalInstrumentWidthFractionMax": 0.3,
+    "outerInsetDp": 24,
+    "compactInsetDp": 16,
+    "minimumTouchDp": 48,
+    "criticalActionPriority": "collapse decorative region before reducing content"
+  },
+  "android": {
+    "activityManifestOrientation": "sensorLandscape",
+    "runtime": "enforce landscape-only content; large-screen platform may ignore requested orientation; if portrait bounds occur show orientation guidance, never portrait clinical layout",
+    "rotation": "retain session on rotation, resize, process recreation; no lost answers",
+    "systemInsets": "apply WindowInsets.safeDrawing; no edge clipped controls"
+  },
+  "motion": {
+    "criticalDelayMs": 0,
+    "cameraZoomMax": 1.025,
+    "parallaxMaxDp": 8,
+    "noInfiniteDecorativeLoops": true,
+    "reducedMotion": "static end state",
+    "frameBudgetMs60Hz": 16.67,
+    "frameBudgetMs120Hz": 8.33
+  },
+  "localOnly": true,
+  "legacy": "archived portrait specs non-authoritative"
+}

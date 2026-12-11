@@ -1,0 +1,482 @@
+[
+  {
+    "id": "general",
+    "labelAr": "المسار العام",
+    "labelEn": "General",
+    "icon": "assets/general.svg",
+    "accent": "#66C9AD",
+    "activation": "design_only_pending_local_approval",
+    "concept": "axial_extension",
+    "conceptAr": "امتداد محوري",
+    "descriptionAr": "امتداد خط التوجيه من نقطة القرار إلى الوجهة، ثم استقرار.",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "direction line"
+    },
+    "material": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.1,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "motion": {
+      "durationMs": 320,
+      "decorationDurationMs": 320,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.1
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "haptic": {
+      "trigger": "route result event only",
+      "pattern": "single confirmation; critical governed by approved alert policy"
+    },
+    "sound": {
+      "default": "off in specimen; no automatic clinical alarm audio until approved"
+    },
+    "stateContract": {
+      "unknown": "no destination inferred",
+      "occupied": "show approved contingency without changing clinical classification",
+      "concurrentPrecautions": "preserve alongside destination",
+      "critical": "never wait for animation",
+      "noClinicalOverride": true
+    }
+  },
+  {
+    "id": "respiratory",
+    "labelAr": "المسار التنفسي",
+    "labelEn": "Respiratory",
+    "icon": "assets/lung.svg",
+    "accent": "#E4BC72",
+    "activation": "design_only_pending_local_approval",
+    "concept": "bilateral_expansion",
+    "conceptAr": "تمدد متناظر",
+    "descriptionAr": "تتشكل الرئتان من المركز بتمدد محدود لمرة واحدة، ثم ثبات.",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "bilateral lobes"
+    },
+    "material": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.2,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "motion": {
+      "durationMs": 420,
+      "decorationDurationMs": 420,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.035,
+      "pulseCount": 1,
+      "pulsePeriodMs": 240,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.035,
+          "glowOpacity": 0.2
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "haptic": {
+      "trigger": "route result event only",
+      "pattern": "single confirmation; critical governed by approved alert policy"
+    },
+    "sound": {
+      "default": "off in specimen; no automatic clinical alarm audio until approved"
+    },
+    "stateContract": {
+      "unknown": "no destination inferred",
+      "occupied": "show approved contingency without changing clinical classification",
+      "concurrentPrecautions": "preserve alongside destination",
+      "critical": "never wait for animation",
+      "noClinicalOverride": true
+    }
+  },
+  {
+    "id": "isolation",
+    "labelAr": "مسار العزل",
+    "labelEn": "Isolation",
+    "icon": "assets/isolation.svg",
+    "accent": "#E5A17D",
+    "activation": "design_only_pending_local_approval",
+    "concept": "boundary_closure",
+    "conceptAr": "اكتمال الحماية",
+    "descriptionAr": "ترسم حدود الدرع حول المركز مرة واحدة دون إغلاق النص أو إخفائه.",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "shield outline"
+    },
+    "material": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.16,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "motion": {
+      "durationMs": 380,
+      "decorationDurationMs": 380,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.16
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "haptic": {
+      "trigger": "route result event only",
+      "pattern": "single confirmation; critical governed by approved alert policy"
+    },
+    "sound": {
+      "default": "off in specimen; no automatic clinical alarm audio until approved"
+    },
+    "stateContract": {
+      "unknown": "no destination inferred",
+      "occupied": "show approved contingency without changing clinical classification",
+      "concurrentPrecautions": "preserve alongside destination",
+      "critical": "never wait for animation",
+      "noClinicalOverride": true
+    }
+  },
+  {
+    "id": "fast_track",
+    "labelAr": "المسار السريع",
+    "labelEn": "Fast Track",
+    "icon": "assets/fast-track.svg",
+    "accent": "#75AEEB",
+    "activation": "design_only_pending_local_approval",
+    "concept": "directional_acceleration",
+    "conceptAr": "امتداد اتجاهي",
+    "descriptionAr": "تتقدم الأسهم نحو الوجهة بمسافة قصيرة دون الإيحاء بأن الحالة أقل خطورة.",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "directional chevrons"
+    },
+    "material": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.18,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "motion": {
+      "durationMs": 260,
+      "decorationDurationMs": 260,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 4,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.18
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "haptic": {
+      "trigger": "route result event only",
+      "pattern": "single confirmation; critical governed by approved alert policy"
+    },
+    "sound": {
+      "default": "off in specimen; no automatic clinical alarm audio until approved"
+    },
+    "stateContract": {
+      "unknown": "no destination inferred",
+      "occupied": "show approved contingency without changing clinical classification",
+      "concurrentPrecautions": "preserve alongside destination",
+      "critical": "never wait for animation",
+      "noClinicalOverride": true
+    }
+  },
+  {
+    "id": "critical",
+    "labelAr": "المسار الحرج",
+    "labelEn": "Critical",
+    "icon": "assets/critical.svg",
+    "accent": "#F2787D",
+    "activation": "design_only_pending_local_approval",
+    "concept": "immediate_static_alert",
+    "conceptAr": "تأكيد فوري",
+    "descriptionAr": "يظهر النص والمسار فورًا؛ يتغير توهج الحافة مرة واحدة فقط، دون وميض.",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "persistent alert edge"
+    },
+    "material": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.24,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "motion": {
+      "durationMs": 0,
+      "decorationDurationMs": 300,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 1,
+      "pulsePeriodMs": 300,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.24
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "haptic": {
+      "trigger": "route result event only",
+      "pattern": "single confirmation; critical governed by approved alert policy"
+    },
+    "sound": {
+      "default": "off in specimen; no automatic clinical alarm audio until approved"
+    },
+    "stateContract": {
+      "unknown": "no destination inferred",
+      "occupied": "show approved contingency without changing clinical classification",
+      "concurrentPrecautions": "preserve alongside destination",
+      "critical": "never wait for animation",
+      "noClinicalOverride": true
+    }
+  },
+  {
+    "id": "minor_trauma",
+    "labelAr": "مسار الإصابات البسيطة",
+    "labelEn": "Minor Trauma",
+    "icon": "assets/minor-trauma.svg",
+    "accent": "#B49BE8",
+    "activation": "design_only_pending_local_approval",
+    "concept": "geometric_join",
+    "conceptAr": "التحام هندسي",
+    "descriptionAr": "تلتقي قطعتا الإطار حول رمز الضمادة ثم تثبتان.",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "assembly brackets"
+    },
+    "material": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.14,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "motion": {
+      "durationMs": 340,
+      "decorationDurationMs": 340,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.14
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "haptic": {
+      "trigger": "route result event only",
+      "pattern": "single confirmation; critical governed by approved alert policy"
+    },
+    "sound": {
+      "default": "off in specimen; no automatic clinical alarm audio until approved"
+    },
+    "stateContract": {
+      "unknown": "no destination inferred",
+      "occupied": "show approved contingency without changing clinical classification",
+      "concurrentPrecautions": "preserve alongside destination",
+      "critical": "never wait for animation",
+      "noClinicalOverride": true
+    }
+  }
+]

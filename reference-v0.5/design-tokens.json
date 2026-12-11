@@ -1,0 +1,119 @@
+{
+  "palette": {
+    "dark": {
+      "background": "#09151F",
+      "surface": "#112630",
+      "raised": "#203945",
+      "edge": "#365763",
+      "text": "#E6F2F4",
+      "muted": "#A1B9C3",
+      "accent": "#3AC0C3",
+      "interactive": "#1691D0"
+    },
+    "light": {
+      "background": "#F2F7F8",
+      "surface": "#FFFFFF",
+      "raised": "#E5EEF1",
+      "edge": "#B4C8CF",
+      "text": "#152D39",
+      "muted": "#46606D",
+      "accent": "#057590",
+      "interactive": "#0751A0"
+    },
+    "semanticProposed": {
+      "general": "#66C9AD",
+      "respiratory": "#E4BC72",
+      "isolation": "#E5A17D",
+      "fastTrack": "#75AEEB",
+      "critical": "#F2787D",
+      "minorTrauma": "#B49BE8"
+    }
+  },
+  "geometry": {
+    "baseDp": 4,
+    "microDp": 1,
+    "radiiDp": [
+      4,
+      8,
+      12,
+      20,
+      28
+    ],
+    "strokeDp": [
+      1,
+      1.5,
+      2
+    ],
+    "minimumTouchDp": 48,
+    "iconGrid": 24,
+    "iconStroke": 1.5
+  },
+  "typography": {
+    "preferred": "Janna LT",
+    "licenseGate": true,
+    "fallback": "system Arabic sans",
+    "bodySp": 16,
+    "questionSp": 24,
+    "titleSp": 28,
+    "captionSp": 13,
+    "lineHeightMultiplier": 1.5
+  },
+  "light": {
+    "source": "upper logical start",
+    "ambientOpacity": 0.1,
+    "edgeOpacity": 0.35,
+    "activeGlowOpacityMax": 0.28,
+    "glowRadiusDp": 24,
+    "elevationDp": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ]
+  },
+  "motion": {
+    "curves": {
+      "precision": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "snap": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "glide": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "exit": [
+        0.4,
+        0,
+        1,
+        1
+      ]
+    },
+    "durationsMs": {
+      "press": 70,
+      "choice": 140,
+      "question": 220,
+      "room": 280,
+      "scene": 360,
+      "result": 420,
+      "chart": 650
+    },
+    "reducedMotion": {
+      "cameraZoom": 1,
+      "parallaxDp": 0,
+      "pulse": false,
+      "durationMs": 0
+    },
+    "criticalAlertDelayMs": 0
+  }
+}

@@ -1,0 +1,684 @@
+{
+ "payload": {
+  "schemaVersion": 1,
+  "policyId": "DEMO-FICTIONAL-01",
+  "version": "0.6.0",
+  "kind": "DEMO_FICTIONAL",
+  "title": {
+   "ar": "سياسة تدريبية خيالية — للعرض فقط",
+   "en": "Fictional training policy — demonstration only"
+  },
+  "issuer": "V-TRIAGE design team (synthetic fixture)",
+  "facility": "None — synthetic",
+  "ageBands": [
+   {
+    "id": "demo_child",
+    "label": {
+     "ar": "طفل — نطاق تجريبي",
+     "en": "Child — demo band"
+    }
+   },
+   {
+    "id": "demo_adult",
+    "label": {
+     "ar": "بالغ — نطاق تجريبي",
+     "en": "Adult — demo band"
+    }
+   }
+  ],
+  "questions": [
+   {
+    "id": "A1",
+    "section": "AGE",
+    "glyph": "age",
+    "responses": [
+     "demo_child",
+     "demo_adult",
+     "unknown"
+    ],
+    "text": {
+     "ar": "ما الفئة العمرية للحالة التدريبية؟",
+     "en": "Which age band applies to the training case?"
+    },
+    "help": {
+     "ar": "النطاقات هنا تجريبية بلا حدود رقمية؛ الحد الحقيقي يأتي من السياسة المعتمدة فقط.",
+     "en": "Bands are demo-only with no numeric boundary; real boundaries come only from an approved policy."
+    }
+   },
+   {
+    "id": "R1",
+    "section": "RED_FLAG",
+    "glyph": "alert",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "text": {
+     "ar": "هل تظهر علامة الخطر التدريبية «دلتا الحمراء»؟",
+     "en": "Is the fictional red-flag marker “Red Delta” present?"
+    }
+   },
+   {
+    "id": "E1",
+    "section": "EXPOSURE",
+    "glyph": "route",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "text": {
+     "ar": "هل زارت الحالة التدريبية «منطقة سيغما» الخيالية؟",
+     "en": "Did the training case visit the fictional “Sigma Zone”?"
+    }
+   },
+   {
+    "id": "E2",
+    "section": "EXPOSURE",
+    "glyph": "person",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "appliesWhen": {
+     "op": "answer",
+     "q": "E1",
+     "anyOf": [
+      "yes"
+     ]
+    },
+    "text": {
+     "ar": "هل خالطت حالةً خيالية موسومة «سيغما»؟",
+     "en": "Contact with a fictional “Sigma”-tagged case?"
+    }
+   },
+   {
+    "id": "S1",
+    "section": "SYMPTOM",
+    "glyph": "wind",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "text": {
+     "ar": "هل العلامة التدريبية «أوميغا» موجودة؟",
+     "en": "Is the fictional sign “Omega” present?"
+    }
+   },
+   {
+    "id": "S2",
+    "section": "SYMPTOM",
+    "glyph": "node",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "text": {
+     "ar": "هل العلامة التدريبية «كابا» موجودة؟",
+     "en": "Is the fictional sign “Kappa” present?"
+    }
+   },
+   {
+    "id": "S4",
+    "section": "SYMPTOM",
+    "glyph": "node",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "text": {
+     "ar": "هل العلامة التدريبية «زيتا» موجودة؟",
+     "en": "Is the fictional sign “Zeta” present?"
+    },
+    "help": {
+     "ar": "«كابا» و«زيتا» مجموعة واحدة تُحتسب مرة واحدة فقط.",
+     "en": "“Kappa” and “Zeta” form one group, counted once."
+    }
+   },
+   {
+    "id": "S3",
+    "section": "SYMPTOM",
+    "glyph": "minor_trauma",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "text": {
+     "ar": "هل المتغير التدريبي «لامدا» (إصابة سطحية خيالية) موجود؟",
+     "en": "Is the fictional variable “Lambda” (superficial-injury marker) present?"
+    }
+   },
+   {
+    "id": "C1",
+    "section": "SYMPTOM",
+    "glyph": "shield",
+    "responses": [
+     "yes",
+     "no",
+     "unknown"
+    ],
+    "appliesWhen": {
+     "op": "answer",
+     "q": "A1",
+     "anyOf": [
+      "demo_adult"
+     ]
+    },
+    "text": {
+     "ar": "هل المتغير المزمن التدريبي «ثيتا» موجود؟",
+     "en": "Is the fictional chronic variable “Theta” present?"
+    }
+   }
+  ],
+  "rules": {
+   "scoring": {
+    "label": {
+     "ar": "مؤشر تدريبي خيالي",
+     "en": "Fictional training index"
+    },
+    "threshold": 6,
+    "groups": [
+     {
+      "id": "g_exp",
+      "weight": 2,
+      "label": {
+       "ar": "مجموعة التعرض الخيالية",
+       "en": "Fictional exposure group"
+      }
+     },
+     {
+      "id": "g_kz",
+      "weight": 2,
+      "label": {
+       "ar": "مجموعة كابا/زيتا",
+       "en": "Kappa/Zeta group"
+      }
+     }
+    ],
+    "items": [
+     {
+      "id": "x_e1",
+      "questionId": "E1",
+      "group": "g_exp"
+     },
+     {
+      "id": "x_e2",
+      "questionId": "E2",
+      "group": "g_exp"
+     },
+     {
+      "id": "x_s1",
+      "questionId": "S1",
+      "weight": 5
+     },
+     {
+      "id": "x_s2",
+      "questionId": "S2",
+      "group": "g_kz"
+     },
+     {
+      "id": "x_s4",
+      "questionId": "S4",
+      "group": "g_kz"
+     },
+     {
+      "id": "x_c1",
+      "questionId": "C1",
+      "weight": 1
+     }
+    ]
+   },
+   "urgent": [
+    {
+     "id": "u_red",
+     "when": {
+      "op": "answer",
+      "q": "R1",
+      "anyOf": [
+       "yes"
+      ]
+     },
+     "label": {
+      "ar": "علامة خطر تدريبية",
+      "en": "Fictional red-flag marker"
+     }
+    }
+   ],
+   "precautions": [
+    {
+     "id": "pr_alpha",
+     "when": {
+      "op": "scoreAtLeast",
+      "value": 6
+     },
+     "precautions": [
+      "pc_alpha"
+     ]
+    },
+    {
+     "id": "pr_beta",
+     "when": {
+      "op": "answer",
+      "q": "E2",
+      "anyOf": [
+       "yes"
+      ]
+     },
+     "precautions": [
+      "pc_beta"
+     ]
+    }
+   ],
+   "destinations": [
+    {
+     "id": "d_crit",
+     "when": {
+      "op": "answer",
+      "q": "R1",
+      "anyOf": [
+       "yes"
+      ]
+     },
+     "route": "critical"
+    },
+    {
+     "id": "d_iso",
+     "when": {
+      "op": "answer",
+      "q": "E2",
+      "anyOf": [
+       "yes"
+      ]
+     },
+     "route": "isolation"
+    },
+    {
+     "id": "d_resp",
+     "when": {
+      "op": "scoreAtLeast",
+      "value": 6
+     },
+     "route": "respiratory"
+    },
+    {
+     "id": "d_trauma",
+     "when": {
+      "op": "answer",
+      "q": "S3",
+      "anyOf": [
+       "yes"
+      ]
+     },
+     "route": "minor_trauma"
+    },
+    {
+     "id": "d_fast",
+     "when": {
+      "op": "all",
+      "of": [
+       {
+        "op": "answer",
+        "q": "S2",
+        "anyOf": [
+         "yes"
+        ]
+       },
+       {
+        "op": "answer",
+        "q": "S1",
+        "anyOf": [
+         "no"
+        ]
+       }
+      ]
+     },
+     "route": "fast_track"
+    },
+    {
+     "id": "d_gen",
+     "when": {
+      "op": "all",
+      "of": [
+       {
+        "op": "answer",
+        "q": "R1",
+        "anyOf": [
+         "no"
+        ]
+       },
+       {
+        "op": "answer",
+        "q": "S1",
+        "anyOf": [
+         "no"
+        ]
+       },
+       {
+        "op": "answer",
+        "q": "S2",
+        "anyOf": [
+         "no"
+        ]
+       },
+       {
+        "op": "answer",
+        "q": "S4",
+        "anyOf": [
+         "no"
+        ]
+       },
+       {
+        "op": "answer",
+        "q": "S3",
+        "anyOf": [
+         "no"
+        ]
+       }
+      ]
+     },
+     "route": "general"
+    }
+   ],
+   "incompleteGuidance": {
+    "ar": "التقييم غير مكتمل: لا توجد وجهة. اتبع الإجراء المعتمد في المنشأة.",
+    "en": "Assessment incomplete: no destination. Follow the facility's approved process."
+   }
+  },
+  "precautionDefs": [
+   {
+    "id": "pc_alpha",
+    "label": {
+     "ar": "مجموعة احتياطات «ألفا» (خيالية)",
+     "en": "Precaution set “Alpha” (fictional)"
+    },
+    "ppe": [
+     "ppe_face",
+     "ppe_resp",
+     "ppe_hands"
+    ]
+   },
+   {
+    "id": "pc_beta",
+    "label": {
+     "ar": "مجموعة احتياطات «بيتا» (خيالية)",
+     "en": "Precaution set “Beta” (fictional)"
+    },
+    "ppe": [
+     "ppe_head",
+     "ppe_face",
+     "ppe_resp",
+     "ppe_body",
+     "ppe_hands"
+    ]
+   }
+  ],
+  "ppe": [
+   {
+    "id": "ppe_head",
+    "zone": "HEAD",
+    "label": {
+     "ar": "الرأس — عنصر تدريبي",
+     "en": "Head — training item"
+    },
+    "detail": {
+     "ar": "مثال توضيحي غير معتمد. المحتوى الحقيقي من سياسة مكافحة العدوى المعتمدة.",
+     "en": "Illustrative, not approved. Real content comes from the approved infection-control policy."
+    }
+   },
+   {
+    "id": "ppe_face",
+    "zone": "EYES_FACE",
+    "label": {
+     "ar": "العين والوجه — عنصر تدريبي",
+     "en": "Eyes & face — training item"
+    },
+    "detail": {
+     "ar": "مثال توضيحي غير معتمد.",
+     "en": "Illustrative, not approved."
+    }
+   },
+   {
+    "id": "ppe_resp",
+    "zone": "RESPIRATORY",
+    "label": {
+     "ar": "الجهاز التنفسي — عنصر تدريبي",
+     "en": "Respiratory — training item"
+    },
+    "detail": {
+     "ar": "مثال توضيحي غير معتمد.",
+     "en": "Illustrative, not approved."
+    }
+   },
+   {
+    "id": "ppe_body",
+    "zone": "BODY",
+    "label": {
+     "ar": "الجسم — عنصر تدريبي",
+     "en": "Body — training item"
+    },
+    "detail": {
+     "ar": "مثال توضيحي غير معتمد.",
+     "en": "Illustrative, not approved."
+    }
+   },
+   {
+    "id": "ppe_hands",
+    "zone": "HANDS",
+    "label": {
+     "ar": "اليدان — عنصر تدريبي",
+     "en": "Hands — training item"
+    },
+    "detail": {
+     "ar": "مثال توضيحي غير معتمد.",
+     "en": "Illustrative, not approved."
+    }
+   }
+  ],
+  "patientMessages": [
+   {
+    "route": "general",
+    "text": {
+     "ar": "نص تدريبي غير معتمد: يرجى اتباع توجيهات الطاقم إلى منطقة الانتظار المحددة لك.",
+     "en": "Training text, not approved: please follow staff directions to your assigned waiting area."
+    }
+   },
+   {
+    "route": "respiratory",
+    "text": {
+     "ar": "نص تدريبي غير معتمد: يرجى اتباع توجيهات الطاقم إلى منطقة الانتظار المحددة لك.",
+     "en": "Training text, not approved: please follow staff directions to your assigned waiting area."
+    }
+   },
+   {
+    "route": "isolation",
+    "text": {
+     "ar": "نص تدريبي غير معتمد: يرجى اتباع توجيهات الطاقم إلى منطقة الانتظار المحددة لك.",
+     "en": "Training text, not approved: please follow staff directions to your assigned waiting area."
+    }
+   },
+   {
+    "route": "fast_track",
+    "text": {
+     "ar": "نص تدريبي غير معتمد: يرجى اتباع توجيهات الطاقم إلى منطقة الانتظار المحددة لك.",
+     "en": "Training text, not approved: please follow staff directions to your assigned waiting area."
+    }
+   },
+   {
+    "route": "critical",
+    "text": {
+     "ar": "نص تدريبي غير معتمد: يرجى اتباع توجيهات الطاقم إلى منطقة الانتظار المحددة لك.",
+     "en": "Training text, not approved: please follow staff directions to your assigned waiting area."
+    }
+   },
+   {
+    "route": "minor_trauma",
+    "text": {
+     "ar": "نص تدريبي غير معتمد: يرجى اتباع توجيهات الطاقم إلى منطقة الانتظار المحددة لك.",
+     "en": "Training text, not approved: please follow staff directions to your assigned waiting area."
+    }
+   }
+  ],
+  "emergency": {
+   "title": {
+    "ar": "اتبع إجراء الطوارئ المعتمد في المنشأة",
+    "en": "Follow the facility's approved emergency procedure"
+   },
+   "steps": [
+    {
+     "ar": "استدعِ فريق الطوارئ وفق الإجراء المحلي المعتمد.",
+     "en": "Call the emergency team per the approved local procedure."
+    },
+    {
+     "ar": "لا تنتظر إكمال الأسئلة أو أي نتيجة من هذا الجهاز.",
+     "en": "Do not wait for questions or any result from this device."
+    },
+    {
+     "ar": "هذا الجهاز لا يغني عن التقييم السريري أو الرعاية الطارئة.",
+     "en": "This device does not replace clinical assessment or emergency care."
+    }
+   ]
+  },
+  "expectedCases": [
+   {
+    "id": "c1_general",
+    "complete": true,
+    "urgent": "NONE_IDENTIFIED",
+    "destination": "general",
+    "score": 0,
+    "answers": {
+     "A1": "demo_adult",
+     "R1": "no",
+     "E1": "no",
+     "S1": "no",
+     "S2": "no",
+     "S4": "no",
+     "S3": "no",
+     "C1": "no"
+    }
+   },
+   {
+    "id": "c2_resp",
+    "complete": true,
+    "urgent": "NONE_IDENTIFIED",
+    "destination": "respiratory",
+    "score": 9,
+    "answers": {
+     "A1": "demo_adult",
+     "R1": "no",
+     "E1": "yes",
+     "E2": "no",
+     "S1": "yes",
+     "S2": "no",
+     "S4": "yes",
+     "S3": "no",
+     "C1": "no"
+    }
+   },
+   {
+    "id": "c3_critical",
+    "complete": true,
+    "urgent": "ESCALATE",
+    "destination": "critical",
+    "score": 0,
+    "answers": {
+     "A1": "demo_adult",
+     "R1": "yes",
+     "E1": "no",
+     "S1": "no",
+     "S2": "no",
+     "S4": "no",
+     "S3": "no",
+     "C1": "no"
+    }
+   },
+   {
+    "id": "c4_unknown_flag",
+    "complete": false,
+    "urgent": "INDETERMINATE",
+    "score": 0,
+    "answers": {
+     "A1": "demo_adult",
+     "R1": "unknown",
+     "E1": "no",
+     "S1": "no",
+     "S2": "no",
+     "S4": "no",
+     "S3": "no",
+     "C1": "no"
+    }
+   },
+   {
+    "id": "c5_isolation",
+    "complete": true,
+    "urgent": "NONE_IDENTIFIED",
+    "destination": "isolation",
+    "score": 2,
+    "answers": {
+     "A1": "demo_child",
+     "R1": "no",
+     "E1": "yes",
+     "E2": "yes",
+     "S1": "no",
+     "S2": "no",
+     "S4": "no",
+     "S3": "no"
+    }
+   },
+   {
+    "id": "c6_trauma",
+    "complete": true,
+    "urgent": "NONE_IDENTIFIED",
+    "destination": "minor_trauma",
+    "score": 0,
+    "answers": {
+     "A1": "demo_adult",
+     "R1": "no",
+     "E1": "no",
+     "S1": "no",
+     "S2": "no",
+     "S4": "no",
+     "S3": "yes",
+     "C1": "no"
+    }
+   },
+   {
+    "id": "c7_fast",
+    "complete": true,
+    "urgent": "NONE_IDENTIFIED",
+    "destination": "fast_track",
+    "score": 2,
+    "answers": {
+     "A1": "demo_adult",
+     "R1": "no",
+     "E1": "no",
+     "S1": "no",
+     "S2": "yes",
+     "S4": "no",
+     "S3": "no",
+     "C1": "no"
+    }
+   },
+   {
+    "id": "c8_incomplete",
+    "complete": false,
+    "urgent": "NONE_IDENTIFIED",
+    "answers": {
+     "A1": "demo_adult",
+     "R1": "no",
+     "E1": "no",
+     "S1": "unknown",
+     "S2": "no",
+     "S4": "no",
+     "S3": "no",
+     "C1": "no"
+    }
+   }
+  ]
+ }
+}

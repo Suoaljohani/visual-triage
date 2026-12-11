@@ -1,0 +1,1883 @@
+[
+  {
+    "id": "brand_lockup",
+    "role": "brand lockup",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 0,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0,
+      "depthDp": 0
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "start_instrument",
+    "role": "start instrument",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.97,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0.24,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "age_selector",
+    "role": "age selector",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "exposure_node",
+    "role": "exposure node",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "question_title",
+    "role": "question title",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 0,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 220,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 6
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0,
+      "depthDp": 0
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "choice_button",
+    "role": "choice button",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "progress_rail",
+    "role": "progress rail",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 220,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "score_digit",
+    "role": "score digit",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 220,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "route_branch",
+    "role": "route branch",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1.5
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 420,
+      "curve": "precision",
+      "scaleFrom": 0.96,
+      "scaleTo": 1,
+      "glowMax": 0.24,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "destination_label",
+    "role": "destination label",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 0,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0,
+      "depthDp": 0
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "ppe_icon",
+    "role": "ppe icon",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1.5
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "instruction_text",
+    "role": "instruction text",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 0,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0,
+      "depthDp": 0
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "room_outline",
+    "role": "room outline",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "room_status",
+    "role": "room status",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0.24,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "history_row",
+    "role": "history row",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "chart_axis",
+    "role": "chart axis",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 0,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0,
+      "depthDp": 0
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "chart_series",
+    "role": "chart series",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 650,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "export_action",
+    "role": "export action",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "outbreak_status",
+    "role": "outbreak status",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "training_scene",
+    "role": "training scene",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "reference_row",
+    "role": "reference row",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "policy_node",
+    "role": "policy node",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "policy_edge",
+    "role": "policy edge",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 0,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0,
+      "depthDp": 0
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "version_badge",
+    "role": "version badge",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "settings_switch",
+    "role": "settings switch",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "backup_action",
+    "role": "backup action",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "navigation_icon",
+    "role": "navigation icon",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1.5
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.2
+    },
+    "stateChange": {
+      "durationMs": 140,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "urgent_alert",
+    "role": "urgent alert",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 0,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 1,
+      "pulsePeriodMs": 700,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "approved alert pattern",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "immediate persistent text; never waits for motion"
+  },
+  {
+    "id": "dialog",
+    "role": "dialog",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "empty_state",
+    "role": "empty state",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "error_state",
+    "role": "error state",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 12,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.06,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 180,
+      "curve": "precision",
+      "scaleFrom": 1,
+      "scaleTo": 1,
+      "glowMax": 0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 4
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "route_chip",
+    "role": "route chip",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 20,
+      "strokeDp": 1
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.08,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 0.98,
+      "durationMs": 70,
+      "glow": 0.18
+    },
+    "stateChange": {
+      "durationMs": 220,
+      "curve": "precision",
+      "scaleFrom": 0.96,
+      "scaleTo": 1,
+      "glowMax": 0.2,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 4
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.35,
+      "depthDp": 3
+    },
+    "haptic": "light selection",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "no visual gating"
+  },
+  {
+    "id": "route_icon",
+    "role": "route icon",
+    "geometry": {
+      "gridDp": 4,
+      "radiusDp": 0,
+      "strokeDp": 1.5
+    },
+    "idle": {
+      "scale": 1,
+      "glow": 0.04,
+      "pulse": false,
+      "offsetDp": [
+        0,
+        0
+      ]
+    },
+    "pressed": {
+      "scale": 1,
+      "durationMs": 0,
+      "glow": 0
+    },
+    "stateChange": {
+      "durationMs": 220,
+      "curve": "precision",
+      "scaleFrom": 0.92,
+      "scaleTo": 1,
+      "glowMax": 0.18,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "translateDp": 0
+    },
+    "lighting": {
+      "source": "upper logical start",
+      "edgeOpacity": 0.3,
+      "depthDp": 0
+    },
+    "haptic": "none",
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "supportive cue only"
+  },
+  {
+    "id": "S07.route.general",
+    "role": "destination instrument",
+    "passportRef": "route-passports.json#general",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "direction line"
+    },
+    "motion": {
+      "durationMs": 320,
+      "decorationDurationMs": 320,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.1
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "lighting": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.1,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "immediate content, decoration only"
+  },
+  {
+    "id": "S07.route.respiratory",
+    "role": "destination instrument",
+    "passportRef": "route-passports.json#respiratory",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "bilateral lobes"
+    },
+    "motion": {
+      "durationMs": 420,
+      "decorationDurationMs": 420,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.035,
+      "pulseCount": 1,
+      "pulsePeriodMs": 240,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.035,
+          "glowOpacity": 0.2
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "lighting": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.2,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "immediate content, decoration only"
+  },
+  {
+    "id": "S07.route.isolation",
+    "role": "destination instrument",
+    "passportRef": "route-passports.json#isolation",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "shield outline"
+    },
+    "motion": {
+      "durationMs": 380,
+      "decorationDurationMs": 380,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.16
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "lighting": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.16,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "immediate content, decoration only"
+  },
+  {
+    "id": "S07.route.fast_track",
+    "role": "destination instrument",
+    "passportRef": "route-passports.json#fast_track",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "directional chevrons"
+    },
+    "motion": {
+      "durationMs": 260,
+      "decorationDurationMs": 260,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 4,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.18
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "lighting": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.18,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "immediate content, decoration only"
+  },
+  {
+    "id": "S07.route.critical",
+    "role": "destination instrument",
+    "passportRef": "route-passports.json#critical",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "persistent alert edge"
+    },
+    "motion": {
+      "durationMs": 0,
+      "decorationDurationMs": 300,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 1,
+      "pulsePeriodMs": 300,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.24
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "lighting": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.24,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "immediate content, decoration only"
+  },
+  {
+    "id": "S07.route.minor_trauma",
+    "role": "destination instrument",
+    "passportRef": "route-passports.json#minor_trauma",
+    "geometry": {
+      "iconGrid": 24,
+      "stroke": 1.5,
+      "heroSizeDp": 104,
+      "radiusDp": 28,
+      "minimumTouchDp": 48,
+      "anchor": "decision_origin_to_destination",
+      "feature": "assembly brackets"
+    },
+    "motion": {
+      "durationMs": 340,
+      "decorationDurationMs": 340,
+      "textVisibilityDelayMs": 0,
+      "criticalContentDelayMs": 0,
+      "curve": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scalePeak": 1.0,
+      "pulseCount": 0,
+      "pulsePeriodMs": 0,
+      "idleLoop": false,
+      "interruptible": true,
+      "cameraZoom": 1,
+      "translateDp": 0,
+      "reduceMotion": "instant static final state",
+      "keyframes": {
+        "0": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        },
+        "0.45": {
+          "iconOpacity": 1,
+          "scale": 1.0,
+          "glowOpacity": 0.14
+        },
+        "1": {
+          "iconOpacity": 1,
+          "scale": 1,
+          "glowOpacity": 0.05
+        }
+      }
+    },
+    "lighting": {
+      "surface": "solid graphite with restrained optical edge",
+      "lightSource": "upper logical start",
+      "edgeOpacity": 0.35,
+      "idleGlowOpacity": 0.05,
+      "peakGlowOpacity": 0.14,
+      "glowRadiusDp": 24,
+      "elevationDp": 4
+    },
+    "reducedMotion": {
+      "durationMs": 0,
+      "scale": 1,
+      "pulse": false
+    },
+    "clinicalPriority": "immediate content, decoration only"
+  }
+]

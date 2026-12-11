@@ -1,0 +1,212 @@
+[
+  {
+    "id": "S01",
+    "name": "Opening",
+    "status": "landscape_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "specification": "S01-S07-Landscape-Art-Direction.md"
+  },
+  {
+    "id": "S02",
+    "name": "Home",
+    "status": "landscape_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "specification": "S01-S07-Landscape-Art-Direction.md"
+  },
+  {
+    "id": "S03",
+    "name": "Age selector",
+    "status": "landscape_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "specification": "S01-S07-Landscape-Art-Direction.md"
+  },
+  {
+    "id": "S04",
+    "name": "Exposure",
+    "status": "landscape_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "specification": "S01-S07-Landscape-Art-Direction.md"
+  },
+  {
+    "id": "S05",
+    "name": "Symptoms",
+    "status": "landscape_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "specification": "S01-S07-Landscape-Art-Direction.md"
+  },
+  {
+    "id": "S06",
+    "name": "Score",
+    "status": "landscape_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "specification": "S01-S07-Landscape-Art-Direction.md"
+  },
+  {
+    "id": "S07",
+    "name": "Routing result",
+    "status": "landscape_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "composition": "anchored origin, one resolved branch, destination instrument, independent precautions and actions",
+    "spec": "S07-Routing-Result.md",
+    "prototype": "routing-result-preview.html",
+    "orientation": "landscape_only",
+    "specification": "S01-S07-Landscape-Art-Direction.md"
+  },
+  {
+    "id": "S08",
+    "name": "PPE",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S09",
+    "name": "Patient instructions",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S10",
+    "name": "Room map",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S11",
+    "name": "Room detail",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S12",
+    "name": "History",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S13",
+    "name": "Assessment detail",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S14",
+    "name": "Analytics",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S15",
+    "name": "Export",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S16",
+    "name": "Outbreak",
+    "status": "landscape_design_specimen",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only",
+    "spec": "S08-S16-element-passports.json",
+    "preview": "operations-console.html"
+  },
+  {
+    "id": "S17",
+    "name": "Training",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S18",
+    "name": "Scenario",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S19",
+    "name": "Training result",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S20",
+    "name": "References",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S21",
+    "name": "Policy reader",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S22",
+    "name": "Admin",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S23",
+    "name": "Policy editor",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S24",
+    "name": "Versions",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S25",
+    "name": "Settings",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  },
+  {
+    "id": "S26",
+    "name": "Backup",
+    "status": "planned_landscape",
+    "rule": "Unique functional composition; reuse tokens and identity, not a cloned dashboard.",
+    "orientation": "landscape_only"
+  }
+]
