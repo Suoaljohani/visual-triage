@@ -72,8 +72,8 @@ Fixed from the earlier lint run:
 ## APK artifacts (not committed; `dist/` is git-ignored except SHA256SUMS)
 | File | Size | SHA-256 |
 |---|---|---|
-| `dist/vtriage-0.6.0-demo-debug.apk` | 14,693,542 B | `d80a2b3f48c83e1b1459b0bb04c4b215246871f130bc142a019db3da761929d9` |
-| `dist/vtriage-0.6.0-demo-release-debugsigned.apk` | 2,050,211 B | `fbe90027c8391055b5b294747fab9bab2a70bb1213fe51804ec737ee34f04e41` |
+| `dist/vtriage-0.6.0-demo-debug.apk` | 14,693,542 B | `c02da5a8aa63a88b1f3da509f9e1a9261b2c930af58965b72c7be1c61bf4f073` |
+| `dist/vtriage-0.6.0-demo-release-debugsigned.apk` | 2,050,211 B | `f168503cdeacc3f9494b16cd7fda7ddd47f5bb7825158010b7ca6d06026dc7fa` |
 
 - **Both APKs:** package `lab.vtriage.instrument.test`, versionName 0.6.0-demo, minSdk 26, targetSdk 36.
 - **Signing:** the Android **debug** certificate, SHA-256 `26edd6ee…08587`. This is a test signature, not a release key.
