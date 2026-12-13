@@ -1,13 +1,13 @@
 package lab.vtriage.feature.home
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,97 +15,250 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import lab.vtriage.R
-import lab.vtriage.ui.chrome.LocalCompact
-import lab.vtriage.ui.chrome.Scene
-import lab.vtriage.ui.chrome.bodyInset
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import lab.vtriage.core.RouteDef
+import lab.vtriage.data.Exporter
+import lab.vtriage.data.RouteState
+import lab.vtriage.data.TriageEntity
+import lab.vtriage.feature.MainVM
+import lab.vtriage.feature.Screen
 import lab.vtriage.ui.icons.Glyphs
-import lab.vtriage.ui.kit.ChamferShape
-import lab.vtriage.ui.kit.Glyph
-import lab.vtriage.ui.kit.Key
-import lab.vtriage.ui.kit.KeyTone
-import lab.vtriage.ui.kit.Micro
-import lab.vtriage.ui.kit.Plate
-import lab.vtriage.ui.kit.Rule
-import lab.vtriage.ui.kit.T
-import lab.vtriage.ui.kit.isRtl
-import lab.vtriage.ui.kit.passport
-import lab.vtriage.ui.motion.Curve
-import lab.vtriage.ui.motion.Dur
-import lab.vtriage.ui.motion.tweenOrSnap
-import lab.vtriage.ui.theme.Geo
+import lab.vtriage.ui.kit.ApprovalStrip
+import lab.vtriage.ui.kit.BrandBlock
+import lab.vtriage.ui.kit.Clock
+import lab.vtriage.ui.kit.Count
+import lab.vtriage.ui.kit.Ease
+import lab.vtriage.ui.kit.Empty
+import lab.vtriage.ui.kit.IconBtn
+import lab.vtriage.ui.kit.LangToggle
+import lab.vtriage.ui.kit.Mark
+import lab.vtriage.ui.kit.Panel
+import lab.vtriage.ui.kit.Tap
+import lab.vtriage.ui.kit.enter
+import lab.vtriage.ui.kit.iso
+import lab.vtriage.ui.kit.rememberHaptics
+import lab.vtriage.ui.theme.UiText
 import lab.vtriage.ui.theme.VT
+import lab.vtriage.ui.theme.onColor
+import lab.vtriage.ui.theme.readable
+import lab.vtriage.ui.theme.t
 import lab.vtriage.ui.theme.tr
+import lab.vtriage.ui.theme.ui
 
-/** Real local summary values for Home (no invented history). */
-data class HomeSummary(
-    val clinicalActive: Boolean,
-    val clinicalPolicyLabel: String?,
-    val roomsAvailable: Int?,
-    val roomsTotal: Int,
-    val roomsIllustrative: Boolean,
-    val clinicalSessionsToday: Int,
-    val trainingRecords: Int,
-    val references: Int,
-    val outbreakLocked: Boolean,
-)
-
-enum class Dest { DEMO, CLINICAL, ROOMS, HISTORY, ANALYTICS, OUTBREAK, TRAINING, REFERENCES, ADMIN, SETTINGS, PPE, INSTRUCTIONS }
-
-/**
- * S02 HOME — anchored start gate (logical start) + wayfinding directory with live local values.
- * Not a scene selector, not a card grid: a signage directory with hairline rows.
- * The gate carries a preview of the passage datum that becomes the rail in S03–S07.
- */
 @Composable
-fun HomeScreen(s: HomeSummary, go: (Dest) -> Unit) {
+fun HomeScreen(vm: MainVM) {
+    val ap by vm.active.collectAsStateWithLifecycle()
+    val counts by vm.counts.collectAsStateWithLifecycle()
+    val recent by vm.recent.collectAsStateWithLifecycle()
+    val status by vm.status.collectAsStateWithLifecycle()
+    val lang by vm.lang.collectAsStateWithLifecycle()
+    val a = VT.look
+    val routes = ap?.protocol?.routes.orEmpty().filter { it.enabled }.sortedByDescending { it.priority }
+
+    val short = VT.short
+    val pad = if (short) 12.dp else 20.dp
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(start = pad, end = pad, top = if (short) 6.dp else 10.dp, bottom = if (short) 4.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            BrandBlock(Modifier.weight(1f).enter(0))
+            if (a.showClock) { Clock(Modifier.enter(1)); Spacer(Modifier.width(16.dp)) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.enter(2)) {
+                LangToggle(lang, vm::setLang)
+                IconBtn(Glyphs.history, ui(UiText.HISTORY), { vm.go(Screen.History) })
+                IconBtn(Glyphs.reports, ui(UiText.REPORTS), { vm.go(Screen.Reports) })
+                IconBtn(Glyphs.admin, ui(UiText.ADMIN), { vm.go(Screen.Admin) })
+            }
+        }
+        if (ap != null && ap?.approved == false) ApprovalStrip({ vm.go(Screen.Admin) }, Modifier.enter(3))
+
+        Row(Modifier.weight(1f).fillMaxWidth().padding(pad), horizontalArrangement = Arrangement.spacedBy(if (short) 12.dp else 18.dp)) {
+            // ---- action column
+            Column(Modifier.weight(if (short) 0.36f else 0.40f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(if (short) 10.dp else 14.dp)) {
+                StartHero(Modifier.weight(1f).fillMaxWidth().enter(1, rise = 40.dp), short) { vm.startTriage() }
+                if (a.showCriticalButton) CriticalButton(Modifier.fillMaxWidth().enter(2, rise = 40.dp), short) { vm.criticalNow() }
+                if (a.showCounts && !short) TodayStrip(counts.values.sum(), recent, Modifier.fillMaxWidth().enter(3))
+            }
+            // ---- routes board
+            Column(Modifier.weight(if (short) 0.64f else 0.60f).fillMaxHeight()) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = if (short) 6.dp else 10.dp).enter(2)) {
+                    Text(ui(UiText.ROUTES), style = VT.type.heading, color = VT.p.ink, modifier = Modifier.weight(1f))
+                    if (short && a.showCounts) {
+                        Text(ui(UiText.TODAY) + "  ", style = VT.type.caption, color = VT.p.inkMuted)
+                        Count(counts.values.sum(), VT.type.heading, VT.p.ink)
+                    } else if (a.showStatus) Text(tr("اضغط الحالة لتغييرها", "Tap a status to change it"), style = VT.type.caption, color = VT.p.inkFaint)
+                }
+                val rows = routes.chunked(if (routes.size <= 4) 2 else 3)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(if (short) 8.dp else 12.dp)) {
+                    rows.forEachIndexed { ri, row ->
+                        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (short) 8.dp else 12.dp)) {
+                            row.forEachIndexed { ci, r ->
+                                RouteTile(
+                                    r, counts[r.id] ?: 0, status[r.id] ?: RouteState.OPEN, a.showCounts, a.showStatus,
+                                    { vm.setStatus(r.id, (status[r.id] ?: RouteState.OPEN).next()) },
+                                    Modifier.weight(1f).fillMaxHeight().enter(3 + ri * row.size + ci, rise = 34.dp), short,
+                                )
+                            }
+                            repeat(rows.first().size - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                }
+                if (a.showRecent && !short) {
+                    Spacer(Modifier.height(12.dp))
+                    RecentStrip(recent, Modifier.enter(9))
+                }
+            }
+        }
+    }
+}
+
+private fun RouteState.next() = when (this) { RouteState.OPEN -> RouteState.BUSY; RouteState.BUSY -> RouteState.CLOSED; RouteState.CLOSED -> RouteState.OPEN }
+
+@Composable
+private fun StartHero(modifier: Modifier, short: Boolean, onClick: () -> Unit) {
     val p = VT.p
-    val inset = bodyInset()
-    val compact = LocalCompact.current
-    Scene("S02", tr("الرئيسية", "Home"), onBack = null) {
-        Row(Modifier.fillMaxSize().padding(inset), horizontalArrangement = Arrangement.spacedBy(if (compact) 14.dp else 24.dp)) {
-            StartGate(s, Modifier.weight(0.42f).fillMaxHeight(), go)
-            Column(Modifier.weight(0.58f).fillMaxHeight().verticalScroll(rememberScrollState()).passport("home.directory")) {
-                Micro(tr("دليل الأقسام · بيانات محلية فعلية", "DIRECTORY · ACTUAL LOCAL DATA"), p.inkMuted)
-                Spacer(Modifier.height(4.dp))
-                val rooms = when {
-                    s.roomsTotal == 0 -> tr("لا يوجد مخطط مُعدّ", "No plan configured")
-                    s.roomsAvailable == null -> tr("${s.roomsTotal} مناطق · الحالة غير محدثة", "${s.roomsTotal} areas · status not set")
-                    else -> tr("${s.roomsAvailable}/${s.roomsTotal} متاحة", "${s.roomsAvailable}/${s.roomsTotal} available")
-                } + if (s.roomsIllustrative) tr(" · توضيحي", " · illustrative") else ""
-                val rows = listOf(
-                    Triple(Dest.ROOMS, Glyphs.rooms, tr("خريطة المناطق", "Area map") to rooms),
-                    Triple(Dest.HISTORY, Glyphs.history, tr("السجل المحلي", "Local history") to tr("${s.clinicalSessionsToday} سريرية اليوم · ${s.trainingRecords} تدريبية", "${s.clinicalSessionsToday} clinical today · ${s.trainingRecords} training")),
-                    Triple(Dest.ANALYTICS, Glyphs.analytics, tr("التقارير والتصدير", "Reports & export") to tr("PDF · XLSX محلي", "Local PDF · XLSX")),
-                    Triple(Dest.OUTBREAK, Glyphs.outbreak, tr("وضع التفشي", "Outbreak mode") to if (s.outbreakLocked) tr("مقفل · لا بروتوكول معتمد", "Locked · no approved protocol") else tr("متاح", "Available")),
-                    Triple(Dest.TRAINING, Glyphs.training, tr("التدريب", "Training") to tr("حالات خيالية منفصلة", "Separate fictional cases")),
-                    Triple(Dest.REFERENCES, Glyphs.reference, tr("المراجع", "References") to tr("${s.references} مستند محلي", "${s.references} local documents")),
-                    Triple(Dest.ADMIN, Glyphs.lock, tr("الإدارة المحلية", "Local admin") to tr("رمز PIN · السياسات · النسخ", "PIN · policies · backup")),
-                    Triple(Dest.SETTINGS, Glyphs.settings, tr("الإعدادات", "Settings") to tr("اللغة · المظهر · الحركة", "Language · theme · motion")),
-                )
-                rows.chunked(2).forEach { pair ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                        pair.forEach { (d, g, t) -> DirectoryRow(g, t.first, t.second, Modifier.weight(1f).passport("home.dir.${d.name.lowercase()}")) { go(d) } }
+    val m = VT.motion
+    // One-shot light sweep across the hero when the board appears (no loop).
+    val sweep = remember { Animatable(if (m.enabled) 0f else 1f) }
+    LaunchedEffect(Unit) { if (m.enabled) sweep.animateTo(1f, tween(m.ms(1400), delayMillis = m.ms(350), easing = Ease.standard)) }
+    Tap(onClick, modifier, shape = VT.shape, color = p.primary, scaleTo = 0.97f, label = ui(UiText.START)) {
+        Box(
+            Modifier.fillMaxSize().drawWithContent {
+                drawContent()
+                val x = size.width * (sweep.value * 1.6f - 0.3f)
+                if (sweep.value < 1f) drawRect(Brush.linearGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.22f), Color.Transparent), Offset(x - 160f, 0f), Offset(x + 160f, size.height)))
+            },
+        ) {
+            Canvas(Modifier.fillMaxSize()) {
+                drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.20f), Color.Transparent), Offset(size.width * 0.85f, size.height * 0.1f), size.minDimension), size.minDimension, Offset(size.width * 0.85f, size.height * 0.1f))
+                drawCircle(Color.Black.copy(alpha = 0.10f), size.minDimension * 0.55f, Offset(size.width * 0.05f, size.height * 1.05f))
+            }
+            Column(Modifier.fillMaxSize().padding(if (short) 16.dp else 26.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val box = if (short) 44.dp else 64.dp
+                    Box(Modifier.size(box).clip(RoundedCornerShape(box * 0.31f)).background(p.onPrimary.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+                        Icon(Glyphs.of("person"), null, tint = p.onPrimary, modifier = Modifier.size(box * 0.6f))
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Icon(Glyphs.forward, null, tint = p.onPrimary, modifier = Modifier.size(if (short) 28.dp else 36.dp))
+                }
+                Column {
+                    Text(ui(UiText.START), style = if (short) VT.type.display else VT.type.hero, color = p.onPrimary, maxLines = 2)
+                    if (!short) Spacer(Modifier.height(6.dp))
+                    Text(ui(UiText.START_HINT), style = if (short) VT.type.caption else VT.type.body, color = p.onPrimary.copy(alpha = 0.85f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CriticalButton(modifier: Modifier, short: Boolean, onClick: () -> Unit) {
+    val p = VT.p
+    val h = rememberHaptics()
+    Tap({ h.heavy(); onClick() }, modifier.height(if (short) 60.dp else 76.dp), shape = VT.shape, color = p.danger, scaleTo = 0.97f, haptic = false, label = ui(UiText.CRITICAL_NOW)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 22.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Glyphs.of("critical"), null, tint = p.onDanger, modifier = Modifier.size(34.dp))
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(ui(UiText.CRITICAL_NOW), style = VT.type.title, color = p.onDanger)
+                if (!short) Text(tr("بدون أسئلة — توجيه فوري", "No questions — immediate routing"), style = VT.type.caption, color = p.onDanger.copy(alpha = 0.85f))
+            }
+            Icon(Glyphs.forward, null, tint = p.onDanger, modifier = Modifier.size(26.dp))
+        }
+    }
+}
+
+@Composable
+private fun TodayStrip(total: Int, recent: List<TriageEntity>, modifier: Modifier) {
+    val p = VT.p
+    val today = recent.filter { it.startedUtc >= startOfDay() }
+    val avg = today.map { it.durationMs }.filter { it > 0 }.takeIf { it.isNotEmpty() }?.average()?.toLong()
+    Panel(modifier, padding = 16.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(ui(UiText.TODAY), style = VT.type.micro, color = p.inkMuted)
+                Count(total, VT.type.number, p.ink)
+            }
+            Box(Modifier.width(1.dp).height(48.dp).background(p.rule))
+            Column(Modifier.weight(1f).padding(start = 16.dp)) {
+                Text(tr("متوسط زمن الفرز (آخر الحالات)", "Avg. triage time (recent)"), style = VT.type.micro, color = p.inkMuted)
+                Text(avg?.let { fmtDur(it) } ?: "—", style = VT.type.title, color = p.ink)
+            }
+        }
+    }
+}
+
+private fun startOfDay(): Long = java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+fun fmtDur(ms: Long): String { val s = ms / 1000; return if (s < 60) "${s}s" else "${s / 60}:${"%02d".format(s % 60)}" }
+
+@Composable
+private fun RouteTile(r: RouteDef, count: Int, state: RouteState, showCount: Boolean, showStatus: Boolean, onStatus: () -> Unit, modifier: Modifier, short: Boolean = false) {
+    val p = VT.p
+    val c = Color(r.color)
+    val stColor by animateColorAsState(
+        when (state) { RouteState.OPEN -> p.ok; RouteState.BUSY -> p.warn; RouteState.CLOSED -> p.danger }, tween(VT.motion.ms(300)), label = "st",
+    )
+    Box(modifier.clip(VT.shape).background(lerp(p.panel, c, if (p.isDark) 0.10f else 0.06f).copy(alpha = VT.look.panelOpacity.coerceIn(0.5f, 1f)))) {
+        // colour spine on the logical start edge
+        Box(Modifier.align(Alignment.CenterStart).width(6.dp).fillMaxHeight().background(c))
+        val stLabel = when (state) { RouteState.OPEN -> tr("متاح", "Open"); RouteState.BUSY -> tr("مزدحم", "Busy"); RouteState.CLOSED -> tr("مغلق", "Closed") }
+        if (short) {
+            // Short screens: icon + count on one line, name and a status dot under it; whole tile cycles status.
+            Tap(onStatus, Modifier.fillMaxSize(), color = Color.Transparent, shape = VT.shape, scaleTo = 0.96f, label = r.name.t() + " · " + stLabel) {
+                Column(Modifier.fillMaxSize().padding(start = 16.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Mark(Glyphs.of(r.icon), c, size = 34.dp)
+                        Spacer(Modifier.weight(1f))
+                        if (showCount) Count(count, VT.type.title, p.ink)
+                    }
+                    Text(r.name.t(), style = VT.type.label, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (showStatus) Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(stColor))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stLabel, style = VT.type.micro, color = stColor, maxLines = 1)
+                    }
+                }
+            }
+            return@Box
+        }
+        Column(Modifier.fillMaxSize().padding(start = 20.dp, end = 14.dp, top = 14.dp, bottom = 12.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                Mark(Glyphs.of(r.icon), c, size = 46.dp)
+                Spacer(Modifier.weight(1f))
+                if (showCount) Count(count, VT.type.display, p.ink)
+            }
+            Spacer(Modifier.weight(1f))
+            Text(r.name.t(), style = VT.type.heading, color = p.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (!r.location.isBlank) Text(r.location.t(), style = VT.type.caption, color = readable(c, p), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (showStatus) {
+                Spacer(Modifier.height(6.dp))
+                Tap(onStatus, Modifier.height(36.dp), color = stColor.copy(alpha = 0.16f), shape = RoundedCornerShape(50), scaleTo = 0.92f, label = stLabel) {
+                    Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(stColor))
+                        Spacer(Modifier.width(8.dp))
+                        Text(stLabel, style = VT.type.micro, color = stColor)
                     }
                 }
             }
@@ -114,112 +267,27 @@ fun HomeScreen(s: HomeSummary, go: (Dest) -> Unit) {
 }
 
 @Composable
-private fun DirectoryRow(icon: ImageVector, title: String, value: String, modifier: Modifier, onClick: () -> Unit) {
+private fun RecentStrip(recent: List<TriageEntity>, modifier: Modifier) {
     val p = VT.p
-    Column(modifier.clickable(role = Role.Button, onClick = onClick)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Glyph(icon, p.inkMuted, 22.dp)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                T(title, VT.type.bodyStrong, p.ink, maxLines = 1)
-                T(value, VT.type.caption, p.inkMuted, maxLines = 1)
-            }
-            Glyph(Glyphs.forward, p.inkFaint, 18.dp)
-        }
-        Rule()
-    }
-}
-
-@Composable
-private fun StartGate(s: HomeSummary, modifier: Modifier, go: (Dest) -> Unit) {
-    val p = VT.p
-    Plate(modifier.passport("home.start-gate"), ChamferShape(), p.raised, p.brand.copy(alpha = 0.45f)) {
-      BoxWithConstraints(Modifier.fillMaxSize()) {
-        // Decor collapses before content: the datum preview yields first on short landscape screens.
-        val roomy = maxHeight >= 360.dp
-        Column(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(if (roomy) 8.dp else 6.dp)) {
-            Row(verticalAlignment = Alignment.Top) {
-                Column(Modifier.weight(1f)) {
-                    Micro("S02 · ${tr("بوابة البدء", "START GATE")}", p.brand)
-                    T(tr("الفرز البصري", "Visual screening"), if (roomy) VT.type.display else VT.type.prompt, p.ink, Modifier.semantics { heading() }, maxLines = 2)
+    Column(modifier) {
+        Text(ui(UiText.RECENT), style = VT.type.micro, color = p.inkMuted, modifier = Modifier.padding(bottom = 6.dp))
+        if (recent.isEmpty()) {
+            Text(ui(UiText.EMPTY_RECENT), style = VT.type.caption, color = p.inkFaint, modifier = Modifier.height(44.dp).padding(top = 10.dp))
+        } else LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            itemsIndexed(recent, key = { _, r -> r.id }) { i, r ->
+                val c = Color(r.routeColor)
+                Row(
+                    Modifier.animateItem().enter(i, key = r.id, step = 30).clip(RoundedCornerShape(50)).background(c.copy(alpha = 0.16f))
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.size(10.dp).clip(CircleShape).background(c))
+                    Spacer(Modifier.width(8.dp))
+                    Text(iso("#${r.sequence}") + "  " + iso(Exporter.local(r.startedUtc, r.zoneOffsetMin).takeLast(5)), style = VT.type.micro, color = p.inkMuted)
+                    Spacer(Modifier.width(8.dp))
+                    Text(if (VT.ar) r.routeNameAr else r.routeNameEn, style = VT.type.label, color = p.ink)
+                    if (r.overridden) { Spacer(Modifier.width(6.dp)); Icon(Glyphs.edit, null, tint = p.inkFaint, modifier = Modifier.size(14.dp)) }
                 }
-                HospitalMark(Modifier.size(if (roomy) 64.dp else 52.dp))
-            }
-            T(
-                if (s.clinicalActive) tr("سياسة سريرية معتمدة نشطة: ", "Approved clinical policy active: ") + (s.clinicalPolicyLabel ?: "")
-                else tr("الوضع السريري مقفل حتى تثبيت سياسة معتمدة. العرض التجريبي يستخدم متغيرات خيالية فقط.", "Clinical mode is locked until an approved policy is installed. The demo uses fictional variables only."),
-                VT.type.caption, p.inkMuted, maxLines = 3,
-            )
-            Spacer(Modifier.weight(1f))
-            if (roomy) DatumPreview(listOf(tr("العمر", "Age"), tr("خطر", "Flag"), tr("التعرض", "Exposure"), tr("الأعراض", "Symptoms"), tr("مراجعة", "Review"), tr("الوجهة", "Result")))
-            if (roomy) Spacer(Modifier.height(6.dp))
-            if (s.clinicalActive) {
-                Key(tr("ابدأ فرزًا سريريًا", "Start clinical screening"), { go(Dest.CLINICAL) }, Modifier.fillMaxWidth().passport("home.start-clinical"), icon = Glyphs.forward, tone = KeyTone.PRIMARY, shape = ChamferShape(Geo.chamferSmall), height = 56.dp)
-                Key(tr("عرض تجريبي (بيانات خيالية)", "Demo (fictional data)"), { go(Dest.DEMO) }, Modifier.fillMaxWidth(), icon = Glyphs.training, tone = KeyTone.TRAINING)
-            } else {
-                Key(tr("ابدأ فرزًا تجريبيًا", "Start demo screening"), { go(Dest.DEMO) }, Modifier.fillMaxWidth().passport("home.start-demo"),
-                    icon = Glyphs.forward, tone = KeyTone.PRIMARY, shape = ChamferShape(Geo.chamferSmall), height = Geo.keyHeight, sublabel = tr("سياسة خيالية · لا يُستخدم مع المرضى", "Fictional policy · never for patients"))
-                Key(tr("الفرز السريري · مقفل", "Clinical screening · locked"), { go(Dest.CLINICAL) }, Modifier.fillMaxWidth().passport("home.clinical-locked"), icon = Glyphs.lock, tone = KeyTone.QUIET, height = Geo.touch)
-            }
-        }
-      }
-    }
-}
-
-/** Passage preview: same datum grammar as the S03–S07 rail; draws once (≤ 260ms) — never loops. */
-@Composable
-private fun DatumPreview(labels: List<String>) {
-    val p = VT.p
-    val rtl = isRtl()
-    val reduced = VT.reduced
-    val t = remember { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(Unit) { t.animateTo(1f, tweenOrSnap(reduced, 260, Curve.precision)) }
-    val desc = labels.joinToString(" ← ")
-    Column(Modifier.passport("home.datum").semantics(mergeDescendants = true) { contentDescription = desc }) {
-        Canvas(Modifier.fillMaxWidth().height(14.dp)) {
-            val y = size.height / 2
-            val step = size.width / labels.size
-            fun x(i: Float) = if (rtl) size.width - step * (i + 0.5f) else step * (i + 0.5f)
-            val endX = if (rtl) size.width - size.width * t.value else size.width * t.value
-            drawLine(p.ruleStrong, Offset(if (rtl) size.width else 0f, y), Offset(endX, y), 1.dp.toPx())
-            labels.indices.forEach { i -> drawCircle(if (i == 0) p.brand else p.ruleStrong, if (i == 0) 5.dp.toPx() else 3.dp.toPx(), Offset(x(i.toFloat()), y)) }
-        }
-        Row { labels.forEach { T(it, VT.type.caption, p.inkFaint, Modifier.weight(1f), maxLines = 1, align = TextAlign.Center) } }
-    }
-}
-
-/** Official hospital mark — untouched vector derivative; white version on dark. Never animated, never mirrored. */
-@Composable
-fun HospitalMark(modifier: Modifier = Modifier) {
-    val p = VT.p
-    val name = tr("مستشفى الحديثة العام", "Alhadithah General Hospital")
-    Image(
-        painterResource(if (p.isDark) R.drawable.hadithah_logo_white else R.drawable.hadithah_logo_color), name,
-        modifier.passport("brand.hospital-mark"),
-    )
-}
-
-/** S01 OPENING — optional one-time assembly. Brand static; datum draws once ≤760ms; continue available at t=0. */
-@Composable
-fun OpeningScreen(onContinue: () -> Unit) {
-    val p = VT.p
-    val reduced = VT.reduced
-    val t = remember { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(Unit) { t.animateTo(1f, tweenOrSnap(reduced, Dur.ASSEMBLY, Curve.precision)) }
-    val rtl = isRtl()
-    Box(Modifier.fillMaxSize().background(p.ground).clickable(onClick = onContinue).passport("opening.root")) {
-        Row(Modifier.fillMaxSize().padding(32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(36.dp)) {
-            HospitalMark(Modifier.size(200.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Micro("S01 · V‑TRIAGE", p.brand)
-                T(tr("أداة الفرز البصري", "Visual screening instrument"), VT.type.display, p.ink, Modifier.semantics { heading() })
-                T(tr("أداة دعم عند مدخل الطوارئ. لا تغني عن الفرز الرسمي أو التقييم السريري أو رعاية الطوارئ.", "A support instrument at the ED entrance. It does not replace formal triage, clinical assessment or emergency care."), VT.type.body, p.inkMuted)
-                Canvas(Modifier.fillMaxWidth().height(10.dp)) {
-                    val y = size.height / 2
-                    val end = size.width * t.value
-                    drawLine(p.brand, Offset(if (rtl) size.width else 0f, y), Offset(if (rtl) size.width - end else end, y), 2.dp.toPx())
-                }
-                Key(tr("متابعة", "Continue"), onContinue, Modifier.passport("opening.continue"), icon = Glyphs.forward, tone = KeyTone.PRIMARY, shape = ChamferShape(Geo.chamferSmall))
             }
         }
     }

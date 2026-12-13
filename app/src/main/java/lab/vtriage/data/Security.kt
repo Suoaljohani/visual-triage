@@ -10,14 +10,14 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Local administrator access. A PIN grants LOCAL CONFIGURATION ACCESS ONLY.
- * It cannot approve, sign or activate a clinical policy (see PolicyRepo.activate).
+ * Approval of the protocol is recorded by name/role and audited; the PIN alone never fabricates an approver.
  *
  * Verifier: PBKDF2WithHmacSHA256, random 16-byte salt, 120k iterations (platform JCA, no custom crypto).
  * Bounded retries: after 5 consecutive failures, exponential lockout 30s · 2^(n-5), capped at 15 min.
  * Session: in-memory only, expires after 3 minutes of inactivity; sensitive actions require re-auth
  * within the last 60 s.
  */
-class AdminAuth(private val settings: SettingsRepo, private val audit: AuditLog, private val clock: () -> Long = System::currentTimeMillis) {
+class AdminAuth(private val settings: Prefs, private val audit: AuditLog, private val clock: () -> Long = System::currentTimeMillis) {
 
     sealed interface Result {
         data object Ok : Result

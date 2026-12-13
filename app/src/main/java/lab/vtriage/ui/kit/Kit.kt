@@ -1,395 +1,366 @@
 package lab.vtriage.ui.kit
 
-import androidx.compose.animation.animateColorAsState
+import android.graphics.BitmapFactory
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.platform.LocalLayoutDirection
-import lab.vtriage.domain.policy.RouteId
-import lab.vtriage.ui.icons.Glyphs
-import lab.vtriage.ui.motion.Curve
-import lab.vtriage.ui.motion.Dur
-import lab.vtriage.ui.motion.mTween
-import lab.vtriage.ui.theme.Geo
-import lab.vtriage.ui.theme.Palette
+import java.io.File
+import lab.vtriage.R
+import lab.vtriage.data.BgKind
+import lab.vtriage.ui.theme.LocalAppearance
 import lab.vtriage.ui.theme.VT
-import lab.vtriage.ui.theme.tr
-
-/** Stable element-instance id → test tag. Every meaningful instance resolves to a passport (motion/Registry.kt). */
-fun Modifier.passport(id: String) = testTag(id)
-
-fun Palette.route(r: RouteId): Color = when (r) {
-    RouteId.GENERAL -> routes.general; RouteId.RESPIRATORY -> routes.respiratory; RouteId.ISOLATION -> routes.isolation
-    RouteId.FAST_TRACK -> routes.fastTrack; RouteId.CRITICAL -> routes.critical; RouteId.MINOR_TRAUMA -> routes.minorTrauma
-}
-
-@Composable
-fun routeName(r: RouteId) = when (r) {
-    RouteId.GENERAL -> tr("المسار العام", "General")
-    RouteId.RESPIRATORY -> tr("المسار التنفسي", "Respiratory")
-    RouteId.ISOLATION -> tr("العزل", "Isolation")
-    RouteId.FAST_TRACK -> tr("المسار السريع", "Fast Track")
-    RouteId.CRITICAL -> tr("الحالات الحرجة", "Critical")
-    RouteId.MINOR_TRAUMA -> tr("الإصابات البسيطة", "Minor Trauma")
-}
-
-@Composable
-fun isRtl() = LocalLayoutDirection.current == LayoutDirection.Rtl
-
-// ------------------------------------------------------------------ text
-
-@Composable
-fun T(
-    text: String,
-    style: TextStyle,
-    color: Color = VT.p.ink,
-    modifier: Modifier = Modifier,
-    maxLines: Int = Int.MAX_VALUE,
-    align: TextAlign? = null,
-) = BasicText(
-    text, modifier, style.copy(color = color, textAlign = align ?: TextAlign.Start),
-    overflow = TextOverflow.Ellipsis, maxLines = maxLines,
-)
-
-@Composable
-fun Glyph(icon: ImageVector, tint: Color, size: Dp = 24.dp, modifier: Modifier = Modifier, description: String? = null) =
-    Image(icon, description, modifier.size(size), colorFilter = ColorFilter.tint(tint))
-
-/** Micro label: tracked, used for scene/section identifiers. Always paired with a readable label nearby. */
-@Composable
-fun Micro(text: String, color: Color = VT.p.inkMuted, modifier: Modifier = Modifier) =
-    T(text, VT.type.micro, color, modifier, maxLines = 1)
+import lab.vtriage.ui.theme.onColor
 
 // ------------------------------------------------------------------ surfaces
 
+/** Background chosen by the administrator: preset light field, solid, gradient or photo with dim. */
 @Composable
-fun Plate(
+fun AppBackground(modifier: Modifier = Modifier) {
+    val a = LocalAppearance.current
+    val p = VT.p
+    Box(modifier.fillMaxSize().background(p.ground)) {
+        when (a.bgKind) {
+            BgKind.PRESET -> Canvas(Modifier.fillMaxSize()) {
+                drawRect(Brush.linearGradient(listOf(p.bgA, p.ground, p.bgB), Offset.Zero, Offset(size.width, size.height)))
+                drawCircle(Brush.radialGradient(listOf(p.primary.copy(alpha = if (p.isDark) 0.16f else 0.10f), Color.Transparent),
+                    center = Offset(size.width * 0.12f, size.height * 0.05f), radius = size.minDimension * 0.9f), radius = size.minDimension * 0.9f, center = Offset(size.width * 0.12f, size.height * 0.05f))
+                drawCircle(Brush.radialGradient(listOf(p.accent.copy(alpha = if (p.isDark) 0.10f else 0.07f), Color.Transparent),
+                    center = Offset(size.width * 0.95f, size.height * 1.0f), radius = size.minDimension * 0.8f), radius = size.minDimension * 0.8f, center = Offset(size.width * 0.95f, size.height))
+            }
+            BgKind.SOLID -> Box(Modifier.fillMaxSize().background(Color(a.bgColor1)))
+            BgKind.GRADIENT -> Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(a.bgColor1), Color(a.bgColor2)))))
+            BgKind.IMAGE -> {
+                val bmp = rememberFileBitmap(a.bgImage)
+                if (bmp != null) Image(bmp, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                Box(Modifier.fillMaxSize().background(p.ground.copy(alpha = a.bgDim.coerceIn(0f, 0.95f))))
+            }
+        }
+    }
+}
+
+@Composable
+fun rememberFileBitmap(path: String?, maxPx: Int = 2400) = remember(path) {
+    path?.let { File(it) }?.takeIf { it.isFile }?.let { f ->
+        runCatching {
+            val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(f.path, o)
+            var s = 1; while (maxOf(o.outWidth, o.outHeight) / s > maxPx) s *= 2
+            BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = s })?.asImageBitmap()
+        }.getOrNull()
+    }
+}
+
+/** Working surface. Opacity is admin-controlled so photos/gradients can show through. */
+@Composable
+fun Panel(
     modifier: Modifier = Modifier,
-    shape: Shape = TightShape,
-    color: Color = VT.p.plane,
-    accent: Color = Color.Transparent,
+    color: Color? = null,
+    border: Color? = null,
+    shape: Shape? = null,
+    padding: Dp = 18.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val p = VT.p
+    val a = LocalAppearance.current
+    val sh = shape ?: VT.shape
+    val c = color ?: p.panel.copy(alpha = a.panelOpacity.coerceIn(0.5f, 1f))
+    Column(
+        modifier
+            .clip(sh)
+            .background(c)
+            .drawBehind {
+                // top light edge: gives each panel a lit upper rim (optical depth without heavy shadow)
+                drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (p.isDark) 0.05f else 0.35f), Color.Transparent), endY = 60f))
+            }
+            .border(BorderStroke(1.dp, border ?: p.rule), sh)
+            .padding(padding),
+        content = content,
+    )
+}
+
+// ------------------------------------------------------------------ buttons
+
+/** Base tappable: press spring, ripple-free (the scale is the feedback), 48dp minimum, haptic tick. */
+@Composable
+fun Tap(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    shape: Shape? = null,
+    color: Color = Color.Transparent,
+    border: BorderStroke? = null,
+    enabled: Boolean = true,
+    label: String? = null,
+    haptic: Boolean = true,
+    scaleTo: Float = 0.96f,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val rtl = isRtl()
+    val src = remember { MutableInteractionSource() }
+    val h = rememberHaptics()
+    val sh = shape ?: VT.shapeSm
     Box(
-        modifier.clip(shape).background(color, shape).edgeLit(shape, VT.p.edgeLight, accent, rtl = rtl),
+        modifier
+            .pressScale(src, scaleTo)
+            .defaultMinSize(48.dp, 48.dp)
+            .clip(sh)
+            .background(color)
+            .then(if (border != null) Modifier.border(border, sh) else Modifier)
+            .clickable(src, null, enabled = enabled, role = Role.Button) { if (haptic) h.tap(); onClick() }
+            .then(if (label != null) Modifier.semantics { contentDescription = label } else Modifier)
+            .graphicsLayer { alpha = if (enabled) 1f else 0.45f },
+        contentAlignment = Alignment.Center,
         content = content,
     )
 }
 
 @Composable
-fun Rule(modifier: Modifier = Modifier, color: Color = VT.p.rule, vertical: Boolean = false) =
-    Box(if (vertical) modifier.width(Geo.hair).fillMaxHeight().background(color) else modifier.height(Geo.hair).fillMaxWidth().background(color))
-
-// ------------------------------------------------------------------ press feedback
-
-/**
- * Press grammar: scale 1→0.97 in 70ms, release 120ms (precision curve); edge light rises.
- * Never blocks the click (feedback is parallel to the action). Reduced motion → no scale.
- */
-@Composable
-fun pressScale(source: MutableInteractionSource): Float {
-    val pressed by source.collectIsPressedAsState()
-    val reduced = VT.reduced
-    val s by animateFloatAsState(
-        if (pressed && !reduced) 0.97f else 1f,
-        mTween(if (pressed) Dur.PRESS else Dur.RELEASE, Curve.precision), label = "press",
-    )
-    return s
-}
-
-enum class KeyTone { PRIMARY, QUIET, CRITICAL, GHOST, TRAINING }
-
-@Composable
-fun Key(
-    label: String,
+fun Btn(
+    text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    tone: KeyTone = KeyTone.QUIET,
+    color: Color = VT.p.primary,
+    textColor: Color = onColor(color),
     enabled: Boolean = true,
-    shape: Shape = KeyShape,
-    height: Dp = Geo.touch,
-    sublabel: String? = null,
-    stateText: String? = null,
+    big: Boolean = false,
 ) {
-    val p = VT.p
-    val src = remember { MutableInteractionSource() }
-    val scale = pressScale(src)
-    val (bg, fg, edge) = when (tone) {
-        KeyTone.PRIMARY -> Triple(p.brand, p.onBrand, Color.Transparent)
-        KeyTone.QUIET -> Triple(p.raised, p.ink, p.ruleStrong.copy(alpha = 0.55f))
-        KeyTone.CRITICAL -> Triple(p.routes.critical.copy(alpha = if (p.isDark) 0.14f else 0.08f), p.routes.critical, p.routes.critical)
-        KeyTone.GHOST -> Triple(Color.Transparent, p.ink, Color.Transparent)
-        KeyTone.TRAINING -> Triple(p.training.copy(alpha = if (p.isDark) 0.16f else 0.10f), p.ink, p.training)
-    }
-    val alpha = if (enabled) 1f else 0.45f
-    Row(
-        modifier
-            .heightIn(min = height)
-            .defaultMinSize(minWidth = Geo.touch)
-            .graphicsLayer { scaleX = scale; scaleY = scale; this.alpha = alpha }
-            .clip(shape)
-            .background(bg, shape)
-            .then(if (edge.alpha > 0f) Modifier.border(if (tone == KeyTone.CRITICAL) 1.5.dp else 1.dp, edge, shape) else Modifier)
-            .clickable(src, null, enabled = enabled, role = Role.Button, onClick = onClick)
-            .semantics { if (stateText != null) stateDescription = stateText }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-    ) {
-        if (icon != null) Glyph(icon, fg, 22.dp)
-        Column {
-            T(label, VT.type.label, fg, maxLines = 3)
-            if (sublabel != null) T(sublabel, VT.type.caption, if (tone == KeyTone.PRIMARY) fg.copy(alpha = 0.8f) else p.inkMuted, maxLines = 2)
+    Tap(onClick, modifier.height(if (big) 64.dp else 52.dp), color = color, enabled = enabled) {
+        Row(Modifier.padding(horizontal = if (big) 26.dp else 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            if (icon != null) { Icon(icon, null, tint = textColor, modifier = Modifier.size(if (big) 26.dp else 21.dp)); Spacer(Modifier.width(10.dp)) }
+            Text(text, style = if (big) VT.type.title else VT.type.label, color = textColor, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
-/** Icon-only key, 48dp target, always with an accessible label. */
 @Composable
-fun IconKey(icon: ImageVector, description: String, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = VT.p.ink, enabled: Boolean = true) {
-    val src = remember { MutableInteractionSource() }
-    val scale = pressScale(src)
+fun GhostBtn(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, color: Color = VT.p.ink, enabled: Boolean = true) {
+    Tap(onClick, modifier.height(48.dp), border = BorderStroke(1.dp, VT.p.ruleStrong.copy(alpha = 0.6f)), enabled = enabled) {
+        Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) { Icon(icon, null, tint = color, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
+            Text(text, style = VT.type.label, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+fun IconBtn(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = VT.p.ink, bg: Color = VT.p.raised.copy(alpha = 0.7f), enabled: Boolean = true) {
+    Tap(onClick, modifier.size(48.dp), shape = CircleShape, color = bg, label = label, enabled = enabled) {
+        Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp))
+    }
+}
+
+@Composable
+fun Pill(text: String, color: Color, modifier: Modifier = Modifier, icon: ImageVector? = null, filled: Boolean = false) {
+    val bg = if (filled) color else color.copy(alpha = 0.16f)
+    val fg = if (filled) onColor(color) else color
+    Row(
+        modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 12.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) { Icon(icon, null, tint = fg, modifier = Modifier.size(16.dp)); Spacer(Modifier.width(6.dp)) }
+        Text(text, style = VT.type.micro, color = fg, maxLines = 1)
+    }
+}
+
+/** Icon inside a tinted rounded square: the app's recurring "mark" container. */
+@Composable
+fun Mark(icon: ImageVector, color: Color, modifier: Modifier = Modifier, size: Dp = 44.dp, solid: Boolean = false) {
     Box(
-        modifier.size(Geo.touch).graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled) 1f else 0.4f }
-            .clip(KeyShape).clickable(src, null, enabled = enabled, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
+        modifier.size(size).clip(RoundedCornerShape(size * 0.3f)).background(if (solid) color else color.copy(alpha = 0.18f)),
         contentAlignment = Alignment.Center,
-    ) { Glyph(icon, tint, 22.dp) }
+    ) { Icon(icon, null, tint = if (solid) onColor(color) else color, modifier = Modifier.size(size * 0.56f)) }
 }
 
-// ------------------------------------------------------------------ answer keys (stable positions)
+// ------------------------------------------------------------------ inputs
 
-enum class AnswerRole { YES, NO, UNKNOWN, OPTION }
-
-/**
- * Answer key. Positions are stable per question (YES · NO · UNKNOWN, logical order) so muscle memory
- * never lands on the wrong answer. Selection is shown by glyph + thick edge + text state, never colour alone.
- * Selection animation: edge/fill 140ms snap. The key is never disabled by motion.
- */
 @Composable
-fun AnswerKey(
-    label: String,
-    role: AnswerRole,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    glyph: ImageVector? = null,
-    height: Dp = Geo.keyHeight,
-) {
-    val p = VT.p
-    val src = remember { MutableInteractionSource() }
-    val scale = pressScale(src)
-    val fill by animateColorAsState(if (selected) p.brandSoft else p.raised, mTween(Dur.CHOICE, Curve.snap), label = "fill")
-    val edge by animateColorAsState(if (selected) p.brand else p.ruleStrong.copy(alpha = 0.5f), mTween(Dur.CHOICE, Curve.snap), label = "edge")
-    val g = glyph ?: when (role) { AnswerRole.YES -> Glyphs.check; AnswerRole.NO -> Glyphs.no; AnswerRole.UNKNOWN -> Glyphs.unknown; AnswerRole.OPTION -> null }
-    val selectedText = tr("محدد", "selected")
-    Row(
-        modifier.heightIn(min = height).graphicsLayer { scaleX = scale; scaleY = scale }
-            .clip(KeyShape).background(fill, KeyShape)
-            .border(if (selected) Geo.strokeActive else 1.dp, edge, KeyShape)
-            .clickable(src, null, role = Role.RadioButton, onClick = onClick)
-            .semantics { this.selected = selected; if (selected) stateDescription = selectedText }
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-    ) {
-        if (g != null) Glyph(g, if (selected) p.brand else p.inkMuted, 24.dp)
-        T(label, VT.type.key, p.ink, maxLines = 2)
-        if (selected) Box(Modifier.size(8.dp).background(p.brand, RoundedCornerShape(50)))
-    }
-}
-
-// ------------------------------------------------------------------ ledger
-
-/** Editorial ledger row: label · value, hairline below. Used for result dimensions and metadata. */
-@Composable
-fun LedgerRow(
-    label: String,
+fun Field(
     value: String,
+    onChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    icon: ImageVector? = null,
-    accent: Color = VT.p.inkMuted,
-    valueColor: Color = VT.p.ink,
-    note: String? = null,
-    onClick: (() -> Unit)? = null,
+    label: String? = null,
+    placeholder: String = "",
+    singleLine: Boolean = true,
+    number: Boolean = false,
+    password: Boolean = false,
+    style: TextStyle = VT.type.body,
+    /** Force a writing direction, e.g. Ltr for the English half of a bilingual field inside an Arabic screen. */
+    direction: androidx.compose.ui.text.style.TextDirection? = null,
 ) {
     val p = VT.p
-    Column(modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (icon != null) { Glyph(icon, accent, 20.dp); Spacer(Modifier.width(10.dp)) }
-            T(label, VT.type.caption, p.inkMuted, Modifier.widthIn(min = 88.dp, max = 150.dp), maxLines = 2)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                T(value, VT.type.bodyStrong, valueColor, maxLines = 3)
-                if (note != null) T(note, VT.type.caption, p.inkMuted, maxLines = 3)
-            }
-            if (onClick != null) Glyph(Glyphs.forward, p.inkFaint, 18.dp)
-        }
-        Rule()
-    }
-}
-
-/** Status chip: glyph + word (non-colour cue) + tone. */
-@Composable
-fun StatusChip(text: String, color: Color, icon: ImageVector? = null, modifier: Modifier = Modifier) {
-    Row(
-        modifier.clip(TightShape).border(1.dp, color.copy(alpha = 0.7f), TightShape).background(color.copy(alpha = 0.10f))
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        if (icon != null) Glyph(icon, color, 16.dp)
-        T(text, VT.type.label, VT.p.ink, maxLines = 1)
-    }
-}
-
-/** Section heading with a scene/element code. */
-@Composable
-fun SceneHeading(code: String, title: String, modifier: Modifier = Modifier, sub: String? = null, accent: Color = VT.p.brand) {
+    val st = if (direction != null) style.copy(textDirection = direction) else style
     Column(modifier) {
-        Micro(code, accent)
-        T(title, VT.type.title, VT.p.ink, Modifier.semantics { heading() }, maxLines = 2)
-        if (sub != null) T(sub, VT.type.caption, VT.p.inkMuted, maxLines = 3)
-    }
-}
-
-/** Diagonal hatch used ONLY to mark demo/training/synthetic content. */
-fun Modifier.hatch(color: Color, gap: Float = 9f, width: Float = 2.2f) = drawBehind {
-    var x = -size.height
-    while (x < size.width) {
-        drawLine(color, Offset(x, size.height), Offset(x + size.height, 0f), width)
-        x += gap
-    }
-}
-
-@Composable
-fun EmptyState(title: String, body: String, icon: ImageVector, modifier: Modifier = Modifier, action: (@Composable RowScope.() -> Unit)? = null) {
-    val p = VT.p
-    Column(modifier.padding(24.dp), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(Modifier.size(52.dp).border(1.dp, p.ruleStrong, TightShape), contentAlignment = Alignment.Center) { Glyph(icon, p.inkMuted, 26.dp) }
-        T(title, VT.type.heading, p.ink)
-        T(body, VT.type.body, p.inkMuted)
-        if (action != null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), content = action)
+        if (label != null) { Text(label, style = VT.type.micro, color = p.inkMuted); Spacer(Modifier.height(4.dp)) }
+        Box(
+            Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).clip(VT.shapeSm).background(p.sunk.copy(alpha = 0.7f))
+                .border(1.dp, p.rule, VT.shapeSm).padding(horizontal = 14.dp, vertical = 12.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            if (value.isEmpty()) Text(placeholder, style = st, color = p.inkFaint)
+            BasicTextField(
+                value, onChange, Modifier.fillMaxWidth(), singleLine = singleLine, textStyle = st.copy(color = p.ink),
+                cursorBrush = SolidColor(p.primary),
+                keyboardOptions = KeyboardOptions(keyboardType = when { password -> KeyboardType.NumberPassword; number -> KeyboardType.Number; else -> KeyboardType.Text }),
+                visualTransformation = if (password) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
+            )
+        }
     }
 }
 
 @Composable
-fun Segmented(options: List<Pair<String, String>>, selected: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
+fun Switch(on: Boolean, onChange: (Boolean) -> Unit, label: String, modifier: Modifier = Modifier, sub: String? = null, icon: ImageVector? = null) {
     val p = VT.p
-    Row(modifier.clip(KeyShape).border(1.dp, p.ruleStrong.copy(alpha = 0.6f), KeyShape)) {
-        options.forEachIndexed { i, (key, label) ->
-            val sel = key == selected
-            val bg by animateColorAsState(if (sel) p.brandSoft else Color.Transparent, mTween(Dur.CHOICE, Curve.snap), label = "seg")
-            Box(
-                Modifier.heightIn(min = Geo.touch).background(bg).clickable(role = Role.RadioButton) { onSelect(key) }
-                    .semantics { this.selected = sel }.padding(horizontal = 14.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (sel) Glyph(Glyphs.check, p.brand, 16.dp)
-                    T(label, VT.type.label, if (sel) p.ink else p.inkMuted, maxLines = 1)
-                }
+    val dirSign = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) -1 else 1
+    val x by animateFloatAsState(if (on) 1f else 0f, spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow), label = "sw")
+    Tap({ onChange(!on) }, modifier.fillMaxWidth(), scaleTo = 0.985f) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) { Icon(icon, null, tint = p.inkMuted, modifier = Modifier.size(22.dp)); Spacer(Modifier.width(12.dp)) }
+            Column(Modifier.weight(1f)) {
+                Text(label, style = VT.type.bodyStrong, color = p.ink)
+                if (sub != null) Text(sub, style = VT.type.caption, color = p.inkMuted)
             }
-            if (i < options.lastIndex) Box(Modifier.width(1.dp).height(Geo.touch).background(p.rule))
+            Box(Modifier.width(52.dp).height(30.dp).clip(RoundedCornerShape(50)).background(androidx.compose.ui.graphics.lerp(p.sunk, p.primary, x)).padding(3.dp)) {
+                Box(Modifier.size(24.dp).graphicsLayer { translationX = x * 22.dp.toPx() * dirSign }
+                    .clip(CircleShape).background(if (on) p.onPrimary else p.inkMuted))
+            }
         }
     }
 }
 
 @Composable
-fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, sub: String? = null, icon: ImageVector? = null) {
+fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
     val p = VT.p
-    val knob by animateFloatAsState(if (checked) 1f else 0f, mTween(Dur.CHOICE, Curve.snap), label = "knob")
-    val on = tr("مفعّل", "On"); val off = tr("متوقف", "Off")
-    Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Switch) { onChange(!checked) }
-            .semantics { stateDescription = if (checked) on else off }.padding(vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) { Glyph(icon, p.inkMuted, 22.dp); Spacer(Modifier.width(12.dp)) }
-        Column(Modifier.weight(1f)) {
-            T(label, VT.type.bodyStrong, p.ink)
-            if (sub != null) T(sub, VT.type.caption, p.inkMuted)
+    Row(modifier.clip(VT.shapeSm).background(p.sunk.copy(alpha = 0.7f)).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        options.forEach { (v, label) ->
+            val sel = v == selected
+            Tap({ onSelect(v) }, Modifier.weight(1f).height(44.dp), color = if (sel) p.primary else Color.Transparent, scaleTo = 0.97f) {
+                Text(label, style = VT.type.label, color = if (sel) p.onPrimary else p.inkMuted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 6.dp))
+            }
         }
-        val rtl = isRtl()
-        Canvas(Modifier.size(52.dp, 30.dp)) {
-            val track = if (checked) p.brand else p.sunk
-            drawRoundRect(track, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2))
-            drawRoundRect(p.ruleStrong, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2), style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
-            val r = size.height / 2 - 4.dp.toPx()
-            val t = if (rtl) 1f - knob else knob
-            val cx = size.height / 2 + t * (size.width - size.height)
-            drawCircle(if (checked) p.onBrand else p.inkMuted, r, Offset(cx, size.height / 2))
-        }
-        Spacer(Modifier.width(8.dp))
-        T(if (checked) on else off, VT.type.caption, p.inkMuted, Modifier.width(44.dp), maxLines = 1)
     }
 }
 
-val Pad = PaddingValues(horizontal = Geo.inset)
-
-/**
- * Scroll affordance for ledgers: a hairline + short ground-coloured fade at the trailing edge, drawn
- * only while more content exists below (non-colour cue: the hairline; never hides text — the fade
- * covers ≤ 18dp and scrolling reveals everything).
- */
-fun Modifier.scrollEdge(state: androidx.compose.foundation.ScrollState, ground: Color, rule: Color): Modifier = drawWithContent {
-    drawContent()
-    if (state.canScrollForward) {
-        val h = 18.dp.toPx()
-        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(ground.copy(alpha = 0f), ground), startY = size.height - h, endY = size.height),
-            topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - h), size = androidx.compose.ui.geometry.Size(size.width, h))
-        drawLine(rule, androidx.compose.ui.geometry.Offset(0f, size.height - 0.5f), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5f), 1.dp.toPx())
+@Composable
+fun LabeledSlider(label: String, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit, display: String, modifier: Modifier = Modifier, steps: Int = 0) {
+    val p = VT.p
+    Column(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = VT.type.bodyStrong, color = p.ink, modifier = Modifier.weight(1f))
+            Text(display, style = VT.type.label, color = p.primary)
+        }
+        Slider(value, onChange, valueRange = range, steps = steps, colors = SliderDefaults.colors(thumbColor = p.primary, activeTrackColor = p.primary, inactiveTrackColor = p.sunk))
     }
 }
+
+// ------------------------------------------------------------------ text helpers
+
+@Composable
+fun SectionTitle(text: String, modifier: Modifier = Modifier, trailing: @Composable RowScope.() -> Unit = {}) {
+    Row(modifier.fillMaxWidth().padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(4.dp).height(18.dp).clip(RoundedCornerShape(2.dp)).background(VT.p.primary))
+        Spacer(Modifier.width(10.dp))
+        Text(text, style = VT.type.heading, color = VT.p.ink, modifier = Modifier.weight(1f))
+        trailing()
+    }
+}
+
+/** Counts animate between real values (never invented). */
+@Composable
+fun Count(value: Int, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+    val m = VT.motion
+    AnimatedContent(
+        value, modifier,
+        transitionSpec = {
+            val up = targetState > initialState
+            (slideInVertically(tween(m.ms(360), easing = Ease.enter)) { if (up) it else -it } + fadeIn(tween(m.ms(240)))) togetherWith
+                (slideOutVertically(tween(m.ms(260), easing = Ease.exit)) { if (up) -it else it } + fadeOut(tween(m.ms(180))))
+        }, label = "count",
+    ) { Text("$it", style = style, color = color) }
+}
+
+/** Unicode first-strong isolate: keeps numbers/latin ids from scrambling Arabic punctuation. */
+fun iso(s: String) = "\u2068$s\u2069"  // FIRST STRONG ISOLATE … POP DIRECTIONAL ISOLATE
+
+@Composable
+fun Logo(modifier: Modifier = Modifier, height: Dp = 40.dp) {
+    val a = LocalAppearance.current
+    if (!a.showLogo) return
+    val custom = rememberFileBitmap(a.logoImage, 800)
+    if (custom != null) Image(custom, null, modifier.height(height).widthIn(max = 220.dp), contentScale = ContentScale.Fit)
+    else Image(painterResource(if (VT.p.isDark) R.drawable.hadithah_logo_white else R.drawable.hadithah_logo_color), null, modifier.height(height), contentScale = ContentScale.Fit)
+}
+
+@Composable
+fun Empty(text: String, icon: ImageVector, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(icon, null, tint = VT.p.inkFaint, modifier = Modifier.size(40.dp))
+        Spacer(Modifier.height(8.dp))
+        Text(text, style = VT.type.body, color = VT.p.inkMuted)
+    }
+}
+
+val Zero = PaddingValues(0.dp)

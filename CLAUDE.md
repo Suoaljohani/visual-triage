@@ -13,3 +13,9 @@ Read `MASTER-PROMPT.md`, `PROJECT-MASTER-SPEC.md` and the relevant `docs/` befor
 
 ## Workflow
 Use the nine local skills as relevant. First create a real design direction and native vertical slice; validate by screenshots and tests. Build all 26 scenes, complete states, tests and local persistence. Maintain `DECISIONS.md`, `STATUS.md`, `QA-REPORT.md`, asset/license register and reproducible build. Do not claim an APK exists unless built and checked. Never commit credentials. Use safe local synthetic test fixtures. Clinical activation and real-device performance verification require evidence and authorization.
+
+## Direction change 2026-12-12 (owner decision)
+The owner replaced the locked synthetic demo with a production visual-triage tool: no COVID/outbreak content, smart follow-up questions, and admin control of questions, routes, precautions, texts, colours, backgrounds and screens. Where this conflicts with the rules above (demo lock, no self-approval, no invented criteria), the owner's direction wins, with this safety floor kept (DECISIONS.md D-100…D-110):
+- the starter protocol is a labelled template, and an amber "not approved" notice shows until a named approver and role are recorded (PIN-confirmed, audited, re-required for every new version);
+- "Critical now" is never gated; unknown is never treated as no; a route change needs a reason and is audited;
+- still offline, with no patient identifiers. Do not add network, telemetry or identifiers.

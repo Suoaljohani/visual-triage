@@ -8,16 +8,15 @@ plugins {
 }
 
 android {
-    // Test namespace: deliberately NOT an official hospital package id (see DECISIONS.md D-012).
     namespace = "lab.vtriage"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "lab.vtriage.instrument.test"
+        applicationId = "app.vtriage.triage"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.6.0-demo"
+        versionCode = 10
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = false }
     }
@@ -27,8 +26,7 @@ android {
             applicationIdSuffix = ""
         }
         release {
-            // Release-like build for profiling; signed with the debug key ONLY for local testing.
-            // An authorized hospital release key is never stored in this repository.
+            // Signed with the local debug key so the APK installs directly; a facility release key is never stored here.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -96,6 +94,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.animation)
     implementation(libs.compose.material3)
+    implementation(libs.compose.icons.extended)
     implementation(libs.compose.ui.tooling.preview)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)

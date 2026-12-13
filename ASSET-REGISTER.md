@@ -16,6 +16,9 @@
 | Third-party libraries | AndroidX (Compose BOM 2025.12.00, Room 2.8.4, Navigation 2.9.6, DataStore 1.2.0, Lifecycle 2.9.4, Activity 1.12.2, Core 1.17.0), kotlinx-serialization 1.9.0, kotlinx-coroutines 1.10.2 | Gradle coordinates only | Yes | — | Apache-2.0. **None performs network I/O at runtime;** no INTERNET permission exists to allow it |
 | Test-only libraries | JUnit 4.13.2, Robolectric 4.16, Roborazzi 1.52.0, AndroidX Test | Coordinates only | No | — | Apache-2.0 / EPL-1.0 (JUnit) |
 
+| Material Symbols / Icons (Rounded), via `androidx.compose.material:material-icons-extended` 1.7.8 | Google, Gradle coordinates | Yes (R8 keeps only the icons used) | — | Apache-2.0. Used in the admin icon picker and the UI chrome. Route glyphs for the six starter routes (lung, isolation shield, etc.) are original stroke drawings in `ui/icons/Glyphs.kt` |
+| Admin-imported images (background, logo) | Chosen on the device by the admin | Not in the APK | — | Copied into app storage `files/media/` and included in encrypted backups. The facility is responsible for having the rights to any image it imports |
+
 ## Font substitution record
 - Build with `app/src/main/assets/licensed-fonts/` present: Janna LT Regular/Bold for Arabic and Latin.
 - Build without it: system sans-serif. Layouts are designed to tolerate this (no fixed-width text boxes; 200% font verified in captures).

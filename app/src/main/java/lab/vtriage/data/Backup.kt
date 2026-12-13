@@ -16,20 +16,15 @@ import javax.crypto.spec.SecretKeySpec
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-/** Plaintext content of a backup. Includes both stores; they remain separate tables on restore. */
+/** Plaintext content of a backup: records, protocol versions, route status, audit, appearance and its images. */
 @Serializable
 data class BackupContent(
-    val policies: List<PolicyVersionEntity> = emptyList(),
-    val sessions: List<SessionEntity> = emptyList(),
-    val answers: List<AnswerEntity> = emptyList(),
-    val results: List<ResultEntity> = emptyList(),
-    val rooms: List<RoomEntity> = emptyList(),
-    val roomEvents: List<RoomEventEntity> = emptyList(),
-    val references: List<ReferenceEntity> = emptyList(),
-    val referenceFiles: Map<String, String> = emptyMap(),   // relPath → base64 (app-private copies)
+    val triage: List<TriageEntity> = emptyList(),
+    val protocols: List<ProtocolEntity> = emptyList(),
+    val status: List<RouteStatusEntity> = emptyList(),
     val audit: List<AuditEntity> = emptyList(),
-    val drafts: List<PolicyDraftEntity> = emptyList(),
-    val training: List<TrainingSessionEntity> = emptyList(),
+    val appearanceJson: String? = null,
+    val files: Map<String, String> = emptyMap(),   // relPath (app-private) → base64
 )
 
 /** Authenticated (AAD) but unencrypted header: anyone can see WHAT a file is, nobody can alter it undetected. */
@@ -45,7 +40,7 @@ data class BackupManifest(
     val iv: String,
     val plaintextSha256: String,
     val counts: Map<String, Int>,
-) { companion object { const val FORMAT = "vtriage-backup/1" } }
+) { companion object { const val FORMAT = "vtriage-backup/2" } }
 
 sealed class BackupError(msg: String) : Exception(msg) {
     class NotABackup : BackupError("not a V-TRIAGE backup")
@@ -69,9 +64,7 @@ object BackupCodec {
     fun validPassphrase(p: CharArray) = p.size >= 12
 
     fun counts(c: BackupContent) = mapOf(
-        "policies" to c.policies.size, "sessions" to c.sessions.size, "answers" to c.answers.size, "results" to c.results.size,
-        "rooms" to c.rooms.size, "roomEvents" to c.roomEvents.size, "references" to c.references.size, "audit" to c.audit.size,
-        "drafts" to c.drafts.size, "training" to c.training.size,
+        "triage" to c.triage.size, "protocols" to c.protocols.size, "status" to c.status.size, "audit" to c.audit.size, "files" to c.files.size,
     )
 
     fun encode(content: BackupContent, passphrase: CharArray, appVersion: String, now: Long, out: OutputStream, iterations: Int = ITERATIONS) {
@@ -121,60 +114,50 @@ object BackupCodec {
     private fun unb64(s: String) = Base64.getDecoder().decode(s)
 }
 
-/** Reads/writes both local stores. Restore is all-or-nothing: on any failure the pre-restore state is re-applied. */
-class BackupRepo(private val ops: OpsDb, private val training: TrainingDb, private val filesDir: java.io.File, private val audit: AuditLog) {
+/** Restore is all-or-nothing: on any failure the pre-restore state is re-applied. */
+class BackupRepo(private val db: AppDb, private val prefs: Prefs, private val filesDir: java.io.File, private val audit: AuditLog) {
 
-    suspend fun dump(): BackupContent {
-        val refs = ops.references().all()
-        return BackupContent(
-            ops.policies().all(), ops.sessions().allSessions(), ops.sessions().allAnswers(), ops.sessions().allResults(),
-            ops.rooms().all(), ops.rooms().allEvents(), refs,
-            refs.associate { r -> r.relPath to java.io.File(filesDir, r.relPath).takeIf { it.isFile }?.readBytes()?.let { Base64.getEncoder().encodeToString(it) }.orEmpty() },
-            ops.audit().all(), ops.drafts().all(), training.training().range(0, Long.MAX_VALUE),
-        )
-    }
+    private fun mediaFiles(): List<java.io.File> = java.io.File(filesDir, MEDIA).listFiles()?.filter { it.isFile }.orEmpty()
+
+    suspend fun dump(): BackupContent = BackupContent(
+        db.triage().all(), db.protocols().all(), db.status().all(), db.audit().all(), prefs.appearanceJson(),
+        mediaFiles().associate { "$MEDIA/${it.name}" to Base64.getEncoder().encodeToString(it.readBytes()) },
+    )
 
     suspend fun write(out: OutputStream, pass: CharArray, appVersion: String) {
         val c = dump()
         BackupCodec.encode(c, pass, appVersion, System.currentTimeMillis(), out)
-        audit.record("BACKUP_CREATE", "backup", BackupCodec.counts(c).entries.joinToString { "${it.key}=${it.value}" }, "OK")
+        audit.record("BACKUP_CREATE", "backup", BackupCodec.counts(c).entries.joinToString { "${it.key}=${it.value}" }, "OK", "admin")
     }
 
     fun read(input: InputStream): ByteArray = ByteArrayOutputStream().also { input.copyTo(it) }.toByteArray()
 
     suspend fun restore(bytes: ByteArray, pass: CharArray): BackupManifest {
         val (manifest, content) = try { BackupCodec.decode(bytes, pass) } catch (e: BackupError) {
-            audit.record("BACKUP_RESTORE", "backup", e.message ?: "error", "REJECTED"); throw e
+            audit.record("BACKUP_RESTORE", "backup", e.message ?: "error", "REJECTED", "admin"); throw e
         }
         val before = dump()
         try { apply(content) } catch (t: Throwable) {
-            apply(before)   // roll back to the pre-restore state
-            audit.record("BACKUP_RESTORE", "backup", "failed: ${t.message}; rolled back", "ROLLED_BACK"); throw t
+            apply(before)
+            audit.record("BACKUP_RESTORE", "backup", "failed: ${t.message}; rolled back", "ROLLED_BACK", "admin"); throw t
         }
-        audit.record("BACKUP_RESTORE", "backup", "format=${manifest.format} created=${manifest.createdUtc}", "OK")
+        audit.record("BACKUP_RESTORE", "backup", "format=${manifest.format} created=${manifest.createdUtc}", "OK", "admin")
         return manifest
     }
 
     private suspend fun apply(c: BackupContent) {
-        ops.withTransaction {
-            val s = ops.sessions()
-            s.wipeResults(); s.wipeAnswers(); s.wipeSessions()
-            ops.rooms().wipeEvents(); ops.rooms().wipeRooms(); ops.references().wipe(); ops.audit().wipe(); ops.drafts().wipe(); ops.policies().wipe()
-            c.policies.forEach { ops.policies().insert(it) }
-            c.sessions.forEach { s.insertSession(it) }
-            if (c.answers.isNotEmpty()) s.insertAnswers(c.answers)
-            c.results.forEach { s.insertResult(it) }
-            ops.rooms().upsertAll(c.rooms); c.roomEvents.forEach { ops.rooms().insertEvent(it) }
-            c.references.forEach { ops.references().insert(it) }
-            c.audit.forEach { ops.audit().insert(it) }
-            c.drafts.forEach { ops.drafts().upsert(it) }
+        db.withTransaction {
+            db.triage().wipe(); db.protocols().wipe(); db.status().wipe(); db.audit().wipe()
+            c.triage.forEach { db.triage().insert(it) }
+            c.protocols.forEach { db.protocols().insert(it) }
+            c.status.forEach { db.status().upsert(it) }
+            c.audit.forEach { db.audit().insert(it) }
         }
-        training.withTransaction {
-            training.training().wipe()
-            c.training.forEach { training.training().insert(it) }
+        c.files.forEach { (rel, data) ->
+            if (data.isNotEmpty() && rel.startsWith("$MEDIA/") && !rel.contains("..")) java.io.File(filesDir, rel).apply { parentFile?.mkdirs() }.writeBytes(Base64.getDecoder().decode(data))
         }
-        c.referenceFiles.forEach { (rel, data) ->
-            if (data.isNotEmpty() && !rel.contains("..")) java.io.File(filesDir, rel).apply { parentFile?.mkdirs() }.writeBytes(Base64.getDecoder().decode(data))
-        }
+        prefs.restoreAppearanceJson(c.appearanceJson)
     }
+
+    companion object { const val MEDIA = "media" }
 }
