@@ -1,4 +1,4 @@
-# QA report: Visual Triage 1.0.0
+# QA report: Visual Triage 1.0.1
 
 Date: 2026-12-13. Environment: Linux cloud container, JDK 21, Gradle 8.14.3, AGP 8.13.2, Kotlin 2.2.21, SDK 36 / build-tools 36.0.0. **No KVM, so no emulator.** Every PASS below came from a command run here.
 
@@ -9,8 +9,12 @@ Date: 2026-12-13. Environment: Linux cloud container, JDK 21, Gradle 8.14.3, AGP
 | JVM + Robolectric tests | **PASS: 47 tests, 0 failures** (EngineTest 20, DataTest 5, ScreenShots 22) |
 | Android Lint (debug) | PASS: 0 errors, 36 warnings, mostly newer-version notices for dependencies and Gradle; also VectorPath (long paths in the official logo, kept unchanged), DiscouragedApi (fixed landscape), ObsoleteSdkInt and UseKtx. A BidiSpoofing error was fixed by writing the isolate characters as escapes |
 | `assembleDebug`, `assembleRelease` (R8 + resource shrink) | PASS |
-| `apksigner verify` | PASS (v2), both APKs; release is signed with the debug key |
-| Package / version | `app.vtriage.triage` 1.0.0 (10), label الفرز البصري / Visual Triage |
+| `apksigner verify` | PASS (v1 + v2), both APKs; release is signed with the debug key |
+| Package / version | `app.vtriage.triage` 1.0.1 (11), label الفرز البصري / Visual Triage, **minSdk 23** (Android 6.0+), target 36 |
+| Signature schemes for old Android (`apksigner verify --min-sdk-version 23`) | PASS: v1 (JAR) + v2 on both APKs. In 1.0.0 the APK was v2-only with minSdk 26, which gave "problem parsing the package" on a facility tablet |
+| Launcher icon below API 26 | PASS: `mipmap/ic_launcher` (default config) plus `anydpi-v26` adaptive icon present in both APKs |
+| Lint NewApi with minSdk 23 (`java.time` via desugaring) | PASS: no NewApi/InlinedApi findings |
+| Install on Android 6/7 | **NOT_RUN** (no device here) |
 | No INTERNET / network permission (aapt2 badging) | PASS: only VIBRATE (plus the AndroidX dynamic-receiver permission) |
 | R8 keeps serializers (dexdump) | PASS: Protocol, RouteDef, QuestionDef, OptionDef, Appearance, BackupContent, TriageEntity … `$$serializer` present |
 | COVID/MERS/travel content absent from the starter | PASS (EngineTest) |

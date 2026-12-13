@@ -1,4 +1,6 @@
-# STATUS: Visual Triage 1.0.0 (2026-12-13)
+# STATUS: Visual Triage 1.0.1 (2026-12-13)
+
+1.0.1 installs on Android 6.0 and later (minSdk 23, v1+v2 signatures; see D-111). Android 5.x and older cannot run Jetpack Compose 1.10.
 
 | Axis | State |
 |---|---|

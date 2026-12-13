@@ -1,4 +1,6 @@
-# الفرز البصري · Visual Triage (v1.0.0)
+# الفرز البصري · Visual Triage (v1.0.1)
+
+Runs on **Android 6.0 (API 23) or later**, landscape.
 
 A native Android app (Kotlin + Jetpack Compose, landscape) for the **visual-triage nurse at the emergency-department entrance**. It asks a few smart questions, where every answer decides which questions come next, and proposes one of the routes: **Critical, Isolation, Respiratory, Minor trauma, Fast track, General**. Precautions such as masks or airborne/contact isolation are shown separately from the route.
 
