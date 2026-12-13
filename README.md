@@ -1,6 +1,7 @@
 # الفرز البصري · Visual Triage (v1.0.1)
 
 Runs on **Android 6.0 (API 23) or later**, landscape.
+A second build, **Visual Triage 4.4** (`:legacy`, package `app.vtriage.triage.kitkat`), runs on **Android 4.4 (API 19)** as a bridge for older entrance tablets. It uses the same engine and protocol format, and protocols move between the two builds with Admin → Export/Import JSON (DECISIONS D-112 to D-118).
 
 A native Android app (Kotlin + Jetpack Compose, landscape) for the **visual-triage nurse at the emergency-department entrance**. It asks a few smart questions, where every answer decides which questions come next, and proposes one of the routes: **Critical, Isolation, Respiratory, Minor trauma, Fast track, General**. Precautions such as masks or airborne/contact isolation are shown separately from the route.
 
@@ -28,19 +29,22 @@ JDK 17+ (21 used), Android SDK 36. Gradle downloads dependencies at **build time
 echo "sdk.dir=/path/to/android-sdk" > local.properties
 ./gradlew :app:testDebugUnitTest -Proborazzi.test.record=true   # engine/data tests + screenshots into design/captures/
 ./gradlew :app:lintDebug :app:assembleDebug :app:assembleRelease
+./gradlew :core:test :legacy:testDebugUnitTest :legacy:assembleRelease          # Android 4.4 build
 ```
 The release build is R8-minified and signed with the **debug key** for direct installation. A facility release key is never stored in this repository.
 
-**Optional licensed typeface:** put the owner-provided `JannaLT-Regular.ttf` and `JannaLT-Bold.ttf` in `app/src/main/assets/licensed-fonts/`. They are never committed; without them the system font is used.
+**Optional licensed typeface:** put the owner-provided `JannaLT-Regular.ttf` and `JannaLT-Bold.ttf` in `app/src/main/assets/licensed-fonts/` (the 4.4 build reads the same folder). They are never committed; without them the system font is used.
 
 ## Layout
 ```
+core/src/main/kotlin/lab/vtriage/core/   protocol model, smart engine, flow state machine, starter, validator (shared)
+legacy/src/main/java/lab/vtriage/legacy/ Android 4.4 build: Views UI, SQLite store, settings/PIN, Excel export
 app/src/main/java/lab/vtriage/
-  core/      protocol model, smart engine, starter protocol, validator
   data/      Room (records, protocol versions, route status, audit), prefs/appearance, backup, export, PIN
   feature/   home, triage (questions → result → saved), history, reports, admin (editors, look, governance)
   ui/        theme (presets, palette, type), kit (components, motion, haptics), icons
-app/src/test/  EngineTest, DataTest, ScreenShots (Robolectric + Roborazzi)
+app/src/test/  DataTest, ScreenShots (Robolectric + Roborazzi), GlyphExport (icons for the 4.4 build)
+core/src/test/ EngineTest, FlowTest · legacy/src/test/ LegacyTest
 ```
 
 ## Sources used for the starter template and the workflow

@@ -17,6 +17,8 @@
 | Test-only libraries | JUnit 4.13.2, Robolectric 4.16, Roborazzi 1.52.0, AndroidX Test | Coordinates only | No | — | Apache-2.0 / EPL-1.0 (JUnit) |
 
 | Material Symbols / Icons (Rounded), via `androidx.compose.material:material-icons-extended` 1.7.8 | Google, Gradle coordinates | Yes (R8 keeps only the icons used) | — | Apache-2.0. Used in the admin icon picker and the UI chrome. Route glyphs for the six starter routes (lung, isolation shield, etc.) are original stroke drawings in `ui/icons/Glyphs.kt` |
+| `legacy/src/main/res/drawable/hadithah_logo_{color,white}.xml` | Copies of the vectors above with **number formatting normalized only** (D-117) | Yes | 4.4 build (PNG on API 19) | `2e8886e1…bb09c6` / `3f6075c9…84cf1e` | Same mark. Rendered pixel-identical to the originals (Chromium) |
+| `legacy/src/main/res/drawable-nodpi/g_*.png` (88) | Rasterized by `GlyphExport` from `ui/icons/Glyphs.kt` (original route glyphs + Material Symbols Rounded) | Yes | 4.4 build | — | Same licences as their sources (project-owned / Apache-2.0) |
 | Admin-imported images (background, logo) | Chosen on the device by the admin | Not in the APK | — | Copied into app storage `files/media/` and included in encrypted backups. The facility is responsible for having the rights to any image it imports |
 
 ## Font substitution record

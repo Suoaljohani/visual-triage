@@ -59,6 +59,7 @@ android {
                 // Robolectric downloads android-all at test time; use the Google-hosted Central mirror.
                 it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
                 it.systemProperty("vtriage.shots", rootProject.file("design/captures").absolutePath)
+                if (project.hasProperty("glyphs")) it.systemProperty("vt.glyphs", rootProject.file("legacy/src/main/res/drawable-nodpi").absolutePath)
             }
         }
     }
@@ -94,6 +95,7 @@ ksp {
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation(project(":core"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)

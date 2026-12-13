@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Unit tests only (Robolectric runs SDK 21+): allow test libraries that declare minSdk 21. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-sdk tools:overrideLibrary="androidx.test.espresso.idling.resource,androidx.test.core,androidx.test.core.ktx,androidx.test.monitor,androidx.test.ext.junit,androidx.test.runner,androidx.test.services.storage,androidx.tracing" />
+</manifest>

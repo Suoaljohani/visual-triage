@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "VTriage"
-include(":app")
+include(":core", ":app", ":legacy")

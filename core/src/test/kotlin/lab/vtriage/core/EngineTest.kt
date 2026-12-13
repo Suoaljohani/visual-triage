@@ -1,4 +1,4 @@
-package lab.vtriage
+package lab.vtriage.core
 
 import lab.vtriage.core.Kind
 import lab.vtriage.core.LText
